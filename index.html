@@ -1,0 +1,3622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Maitree's Makeover — MUA Maitree Das | Bengali & Indian Bridal Artistry</title>
+  <meta name="description" content="Authentic bridal makeup by MUA Maitree Das (@maitrees_makeover). Specializing in traditional Bengali bridal looks, Chandan art, reception glam, and HD party makeovers in West Bengal and destination weddings." />
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              DEFAULT: '#08080A',
+              card: '#111115',
+              surface: '#17171C',
+              elevated: '#1E1E24'
+            },
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#F5E6BE',
+              dark: '#997E25',
+              champagne: '#EADBB6',
+              bronze: '#C5A880'
+            },
+            velvet: {
+              DEFAULT: '#2D0A14',
+              deep: '#18040A',
+              crimson: '#631024',
+              rose: '#9E2A4B'
+            },
+            editorial: {
+              body: '#EDEBE8',
+              muted: '#8A8A93',
+              subtle: '#52525A'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            cinzel: ['"Cinzel"', 'serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          },
+          letterSpacing: {
+            'luxury': '0.25em',
+            'widest-plus': '0.35em'
+          },
+          boxShadow: {
+            'gold-glow': '0 0 50px -10px rgba(212, 175, 55, 0.25)',
+            'gold-subtle': '0 4px 30px rgba(212, 175, 55, 0.1)',
+            'velvet-glow': '0 0 40px -10px rgba(99, 16, 36, 0.35)'
+          },
+          keyframes: {
+            shimmer: {
+              '0%': { transform: 'translateX(-100%)' },
+              '100%': { transform: 'translateX(100%)' }
+            },
+            pulseSubtle: {
+              '0%, 100%': { opacity: 0.2, transform: 'scale(1)' },
+              '50%': { opacity: 0.35, transform: 'scale(1.05)' }
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-10px) rotate(1deg)' }
+            }
+          },
+          animation: {
+            'shimmer': 'shimmer 3s infinite',
+            'pulse-subtle': 'pulseSubtle 6s ease-in-out infinite',
+            'float-slow': 'floatSlow 7s ease-in-out infinite'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+
+  <style>
+    /* Lenis Smooth Scrolling Standard Architecture */
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+    .lenis.lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+    .lenis.lenis-stopped {
+      overflow: hidden;
+    }
+    .lenis.lenis-smooth iframe {
+      pointer-events: none;
+    }
+
+    /* Custom Luxury Styling & Utility */
+    ::selection {
+      background-color: #D4AF37;
+      color: #08080A;
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08080A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A2A35;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* Ambient noise & subtle grain texture */
+    .bg-noise {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 0);
+      background-size: 32px 32px;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FFF6D6 0%, #D4AF37 50%, #A88320 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .rose-gradient-text {
+      background: linear-gradient(135deg, #F5E6BE 0%, #E89EAE 50%, #9E2A4B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glass-card {
+      background: rgba(17, 17, 21, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .glass-card-hover {
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card-hover:hover {
+      background: rgba(23, 23, 28, 0.85);
+      border-color: rgba(212, 175, 55, 0.4);
+      box-shadow: 0 12px 40px -10px rgba(212, 175, 55, 0.15);
+      transform: translateY(-4px);
+    }
+
+    /* Infinite Marquee Animation */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: 200%;
+      animation: marquee 25s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Custom Cursor */
+    .custom-cursor-dot {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      background-color: #D4AF37;
+      border-radius: 50%;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+    }
+    .custom-cursor-ring {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 50%;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* Before/After Split Clip Path */
+    .slider-img-container {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Smooth focus outlines */
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid #D4AF37;
+      outline-offset: 3px;
+    }
+
+    /* 3D Transform Utilities */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+
+    /* Kinetic Text Masking */
+    .kinetic-word-wrapper {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+    }
+    .kinetic-word {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    /* Border Beam Sweep Animation */
+    .border-beam-container {
+      position: relative;
+      overflow: hidden;
+    }
+    .border-beam-container::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #D4AF37, #FFF6D6, #D4AF37, transparent);
+      z-index: 10;
+    }
+    .border-beam-animate::after {
+      animation: border-beam-sweep 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    @keyframes border-beam-sweep {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    /* Lookbook Parallax Image Wrappers */
+    .lookbook-img-wrapper {
+      overflow: hidden;
+      position: relative;
+    }
+    .lookbook-parallax-img {
+      will-change: transform;
+      transform: scale(1.15);
+    }
+  </style>
+</head>
+
+<body class="bg-obsidian text-editorial-body font-sans antialiased overflow-x-hidden relative selection:bg-gold selection:text-obsidian">
+
+  <!-- Interactive Custom Cursor (Desktop Only) -->
+  <div id="cursor-dot" class="custom-cursor-dot hidden md:block"></div>
+  <div id="cursor-ring" class="custom-cursor-ring hidden md:block"></div>
+
+  <!-- Ambient Luxury Glow Spots -->
+  <div id="hero-glow-layer" class="fixed top-[-10%] left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-gold/10 blur-[150px] pointer-events-none rounded-full z-0 animate-pulse-subtle will-change-transform"></div>
+  <div class="fixed top-[40%] right-[-10%] w-[500px] h-[500px] bg-velvet/20 blur-[140px] pointer-events-none rounded-full z-0"></div>
+  <div class="fixed bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-gold/8 blur-[160px] pointer-events-none rounded-full z-0"></div>
+
+  <!-- Ambient Texture Grid -->
+  <div class="fixed inset-0 bg-noise pointer-events-none opacity-30 z-0"></div>
+
+  <!-- ========================================================================= -->
+  <!-- SECTION 1: FLOATING LUXURY NAVIGATION BAR                                 -->
+  <!-- ========================================================================= -->
+  <header class="fixed top-3 md:top-5 inset-x-0 z-50 flex justify-center px-3 sm:px-4 pointer-events-none">
+    <nav class="w-full max-w-7xl glass-card rounded-full px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between shadow-[0_8px_32px_rgba(0,0,0,0.7)] border border-gold/20 backdrop-blur-xl transition-all duration-300 pointer-events-auto gap-3">
+      
+      <!-- Brand Logo / Wordmark -->
+      <a href="#hero" class="group flex items-center gap-2.5 cursor-pointer shrink-0">
+        <div class="w-8 h-8 rounded-full border border-gold/40 flex items-center justify-center bg-obsidian/80 group-hover:border-gold transition-colors shrink-0">
+          <span class="font-serif font-bold text-gold text-lg leading-none">M</span>
+        </div>
+        <div class="flex flex-col whitespace-nowrap">
+          <span class="font-serif text-base sm:text-lg md:text-xl tracking-wider font-semibold text-editorial-body group-hover:text-gold transition-colors leading-none">MAITREE'S MAKEOVER</span>
+          <span class="text-[8px] font-mono tracking-widest text-gold/70 uppercase leading-tight mt-0.5">MUA Maitree Das</span>
+        </div>
+      </a>
+
+      <!-- Center Navigation Links (Desktop: visible on lg and above) -->
+      <div class="hidden lg:flex items-center gap-4 xl:gap-6 text-[11px] xl:text-xs font-mono tracking-wider xl:tracking-widest text-editorial-muted whitespace-nowrap shrink-0">
+        <a href="#philosophy" class="hover:text-gold transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold hover:after:w-full after:transition-all">OUR PROMISE</a>
+        <a href="#distinction" class="hover:text-gold transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold hover:after:w-full after:transition-all">WHY US</a>
+        <a href="#reallooks" class="hover:text-gold transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold hover:after:w-full after:transition-all">REAL LOOKS</a>
+        <a href="#reels" class="hover:text-gold transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold hover:after:w-full after:transition-all">REELS</a>
+        <a href="#transformation" class="hover:text-gold transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold hover:after:w-full after:transition-all">BEFORE & AFTER</a>
+        <a href="#lookbook" class="hover:text-gold transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold hover:after:w-full after:transition-all">LOOKBOOK</a>
+        <a href="#testimonials" class="hover:text-gold transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold hover:after:w-full after:transition-all">REVIEWS</a>
+      </div>
+
+      <!-- Right Action CTAs -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Direct Instagram Profile Link -->
+        <a href="https://instagram.com/maitrees_makeover" target="_blank" class="hidden sm:flex items-center justify-center w-8 h-8 rounded-full border border-gold/20 text-gold/60 hover:text-gold hover:border-gold transition-colors shrink-0" title="@maitrees_makeover Instagram" aria-label="Instagram Profile">
+          <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+        </a>
+
+        <!-- Direct Reserve Button Scrolling to VIP Form -->
+        <a href="#inquiry" class="relative group overflow-hidden px-3.5 sm:px-5 py-1.5 sm:py-2 md:py-2.5 rounded-full bg-gradient-to-r from-gold/20 via-gold/30 to-gold/10 border border-gold/50 text-gold-light text-[11px] sm:text-xs font-mono tracking-wider sm:tracking-widest uppercase flex items-center gap-2 hover:border-gold hover:shadow-gold-subtle transition-all duration-300 shrink-0 whitespace-nowrap">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold animate-ping shrink-0"></span>
+          <span class="relative z-10 font-semibold">Book Makeover</span>
+          <i data-lucide="arrow-down-right" class="w-3.5 h-3.5 text-gold group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform shrink-0"></i>
+          <div class="absolute inset-0 bg-gold/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+        </a>
+
+        <!-- Mobile Menu Toggle Button (visible below lg) -->
+        <button id="mobile-menu-btn" class="lg:hidden p-2 text-editorial-body hover:text-gold transition-colors shrink-0" aria-label="Toggle Mobile Menu">
+          <i data-lucide="menu" class="w-5 h-5" id="menu-icon"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-drawer" class="fixed inset-x-4 top-20 glass-card rounded-2xl p-6 flex flex-col gap-4 border border-gold/30 shadow-2xl opacity-0 pointer-events-none -translate-y-4 transition-all duration-300 lg:hidden">
+      <div class="flex flex-col gap-3 text-sm font-mono tracking-wider text-editorial-muted">
+        <a href="#philosophy" class="mobile-nav-link hover:text-gold py-2 border-b border-white/5">01 // OUR BRIDAL PROMISE</a>
+        <a href="#distinction" class="mobile-nav-link hover:text-gold py-2 border-b border-white/5">02 // WHY CHOOSE US</a>
+        <a href="#reallooks" class="mobile-nav-link hover:text-gold py-2 border-b border-white/5">03 // REAL BRIDES & REAL LOOKS</a>
+        <a href="#reels" class="mobile-nav-link hover:text-gold py-2 border-b border-white/5">04 // REELS & LOOKS IN MOTION</a>
+        <a href="#transformation" class="mobile-nav-link hover:text-gold py-2 border-b border-white/5">05 // REAL RESULTS & COMPARISON</a>
+        <a href="#lookbook" class="mobile-nav-link hover:text-gold py-2 border-b border-white/5">06 // SIGNATURE LOOKBOOK</a>
+        <a href="#testimonials" class="mobile-nav-link hover:text-gold py-2 border-b border-white/5">07 // CLIENT REVIEWS</a>
+      </div>
+      <div class="pt-2 flex flex-col gap-2">
+        <a href="#inquiry" class="mobile-nav-link w-full text-center py-3 rounded-xl bg-gold text-obsidian font-mono text-xs font-bold uppercase tracking-widest shadow-lg">
+          Check Date & Pricing on WhatsApp
+        </a>
+        <a href="https://instagram.com/maitrees_makeover" target="_blank" class="w-full text-center py-3 rounded-xl border border-gold/40 text-gold font-mono text-xs uppercase tracking-widest hover:bg-gold/10 flex items-center justify-center gap-2">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+          <span>Follow @maitrees_makeover</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ========================================================================= -->
+  <!-- SECTION 2: EDITORIAL HERO WITH KINETIC TYPOGRAPHY                         -->
+  <!-- ========================================================================= -->
+  <section id="hero" class="relative min-h-screen pt-32 pb-20 md:pt-40 md:pb-28 flex flex-col justify-between items-center px-4 sm:px-6 lg:px-8 overflow-hidden z-10">
+    
+    <!-- Hero Background Visual -->
+    <div class="absolute inset-0 z-[-1] overflow-hidden">
+      <img 
+        src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=2070&auto=format&fit=crop" 
+        alt="Haute Couture Indian Bride Backdrop" 
+        class="w-full h-full object-cover object-center opacity-20 scale-105 filter saturate-50 contrast-125"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian via-obsidian/90 to-obsidian"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
+    </div>
+
+    <!-- Centered Editorial Headline Box -->
+    <div class="max-w-5xl mx-auto text-center flex flex-col items-center mt-6 md:mt-12">
+      
+      <!-- Top Luxury Tag with Authentic Artist Avatar -->
+      <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-gold/30 bg-obsidian-card/80 backdrop-blur-md mb-6 md:mb-8 shadow-gold-subtle">
+        <img src="images/maitree_profile.jpg" alt="MUA Maitree Das" class="w-6 h-6 rounded-full object-cover border border-gold/60 shadow-sm" />
+        <span class="text-[10px] md:text-xs font-mono uppercase tracking-widest text-gold-champagne">
+          MUA MAITREE DAS • BENGALI & INDIAN BRIDAL ARTISTRY
+        </span>
+      </div>
+
+      <!-- Clear, Emotionally Appealing Headline -->
+      <h1 class="hero-title text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-serif font-light text-editorial-body leading-[1.08] tracking-tight max-w-4xl">
+        Makeup for Your
+        <span class="block italic font-normal gold-gradient-text mt-1 md:mt-2">
+          Most Beautiful Moments.
+        </span>
+      </h1>
+
+      <!-- Simple, Welcoming Supporting Description -->
+      <p class="hero-desc mt-6 md:mt-8 text-base md:text-lg lg:text-xl text-editorial-muted font-light max-w-2xl leading-relaxed">
+        Authentic, radiant bridal artistry by MUA Maitree Das. Specializing in traditional Bengali bridal looks, signature hand-painted Chandan art, reception glam, and long-lasting HD finishes tailored to your skin.
+      </p>
+
+      <!-- Primary Action Buttons -->
+      <div class="hero-buttons mt-8 md:mt-10 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+        <a href="#reallooks" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-gold via-gold-champagne to-gold text-obsidian font-mono text-xs uppercase tracking-luxury font-bold shadow-gold-glow hover:shadow-[0_0_35px_rgba(212,175,55,0.6)] hover:scale-105 transition-all duration-300 flex items-center justify-center gap-3">
+          <span>See Real Brides & Looks</span>
+          <i data-lucide="arrow-down-right" class="w-4 h-4 text-obsidian"></i>
+        </a>
+        <a href="#inquiry" class="w-full sm:w-auto px-8 py-4 rounded-full glass-card hover:bg-gold/10 border border-gold/30 text-editorial-body hover:text-gold font-mono text-xs uppercase tracking-luxury font-semibold transition-all duration-300 flex items-center justify-center gap-3">
+          <span>Check Wedding Date & Pricing</span>
+          <i data-lucide="calendar" class="w-4 h-4 text-gold"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Live Metric Badges / Milestone Strip -->
+    <div class="w-full max-w-5xl mx-auto mt-16 md:mt-24 pt-8 border-t border-gold/15 grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8">
+      
+      <!-- Metric 1 -->
+      <div class="glass-card rounded-2xl p-5 md:p-6 border border-gold/15 flex flex-col items-center sm:items-start text-center sm:text-left relative overflow-hidden group">
+        <div class="absolute -right-4 -top-4 w-20 h-20 bg-gold/5 rounded-full blur-xl group-hover:bg-gold/15 transition-all"></div>
+        <div class="text-3xl md:text-4xl font-serif font-bold gold-gradient-text" data-counter="500">500+</div>
+        <div class="text-xs font-mono tracking-widest text-gold-champagne uppercase mt-1">Real Brides Styled</div>
+        <div class="text-[11px] text-editorial-muted font-light mt-1">Available for In-Studio Visits and On-Location Destination Weddings</div>
+      </div>
+
+      <!-- Metric 2 -->
+      <div class="glass-card rounded-2xl p-5 md:p-6 border border-gold/15 flex flex-col items-center sm:items-start text-center sm:text-left relative overflow-hidden group">
+        <div class="absolute -right-4 -top-4 w-20 h-20 bg-gold/5 rounded-full blur-xl group-hover:bg-gold/15 transition-all"></div>
+        <div class="text-3xl md:text-4xl font-serif font-bold gold-gradient-text">100%</div>
+        <div class="text-xs font-mono tracking-widest text-gold-champagne uppercase mt-1">Authentic Luxury Vanity</div>
+        <div class="text-[11px] text-editorial-muted font-light mt-1">Exclusively using MAC, Dior, Charlotte Tilbury, NARS, Huda Beauty & Estée Lauder</div>
+      </div>
+
+      <!-- Metric 3 -->
+      <div class="glass-card rounded-2xl p-5 md:p-6 border border-gold/15 flex flex-col items-center sm:items-start text-center sm:text-left relative overflow-hidden group">
+        <div class="absolute -right-4 -top-4 w-20 h-20 bg-gold/5 rounded-full blur-xl group-hover:bg-gold/15 transition-all"></div>
+        <div class="text-3xl md:text-4xl font-serif font-bold gold-gradient-text">4.9 ★</div>
+        <div class="text-xs font-mono tracking-widest text-gold-champagne uppercase mt-1">Client Satisfaction</div>
+        <div class="text-[11px] text-editorial-muted font-light mt-1">Loved for natural radiant base, neat Chandan art, and warm punctual care</div>
+      </div>
+
+    </div>
+
+    <!-- Micro Scroll Indicator -->
+    <div class="mt-12 flex flex-col items-center gap-2 opacity-60 hover:opacity-100 transition-opacity">
+      <span class="text-[9px] font-mono tracking-widest-plus text-gold uppercase">SCROLL TO EXPLORE</span>
+      <div class="w-5 h-9 rounded-full border border-gold/40 flex justify-center p-1">
+        <div class="w-1 h-2 bg-gold rounded-full animate-bounce"></div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- SECTION 3: OUR BRIDAL PROMISE (WHY CHOOSE US)                             -->
+  <!-- ========================================================================= -->
+  <section id="philosophy" class="py-24 md:py-36 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
+    
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      
+      <!-- Sticky Pinned Left Column (GSAP ScrollTrigger target) -->
+      <div id="philosophy-sticky" class="lg:col-span-5 lg:sticky lg:top-32 flex flex-col">
+        
+        <div class="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-gold uppercase mb-3">
+          <span class="w-6 h-[1px] bg-gold"></span>
+          <span>01 // OUR BRIDAL PROMISE</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif font-light text-editorial-body leading-tight">
+          "Makeup that enhances, <br />
+          <span class="italic gold-gradient-text font-normal">never masks your beauty.</span>"
+        </h2>
+
+        <p class="mt-6 text-sm md:text-base text-editorial-muted font-light leading-relaxed">
+          Your wedding day is a once-in-a-lifetime moment. From morning rituals to emotional late-night pheras, your makeup should look glowing in person, stay weightless on your skin, and look flawless in every photograph.
+        </p>
+
+        <p class="mt-4 text-sm md:text-base text-editorial-muted font-light leading-relaxed">
+          We take the time to understand your personal style, skin needs, and wedding outfit so you feel like the best, most confident version of yourself.
+        </p>
+
+        <!-- Decorative Seal Element -->
+        <div class="mt-10 flex items-center gap-4 p-4 rounded-2xl glass-card border border-gold/20 max-w-sm">
+          <div class="w-12 h-12 rounded-full border border-gold/40 flex items-center justify-center bg-gold/10 text-gold">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-editorial-body font-semibold">Camera & Flash Friendly</div>
+            <div class="text-[11px] text-editorial-muted">Guaranteed zero white cast or flashback under HD lights</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: 3 Simple Process Step Cards -->
+      <div class="lg:col-span-7 flex flex-col gap-8 md:gap-12">
+        
+        <!-- Card 1 -->
+        <div class="philosophy-card glass-card rounded-3xl p-8 md:p-10 border border-gold/15 hover:border-gold/40 transition-all duration-500 relative overflow-hidden group">
+          <div class="flex items-center justify-between border-b border-white/5 pb-4 mb-6">
+            <span class="text-xs font-mono tracking-widest text-gold uppercase">STEP 01 // DEEP SKIN PREP</span>
+            <span class="text-2xl font-serif text-gold/40 group-hover:text-gold transition-colors">01</span>
+          </div>
+          <h3 class="text-2xl font-serif text-editorial-body font-normal mb-3">
+            Hydrating Skin Preparation
+          </h3>
+          <p class="text-sm text-editorial-muted leading-relaxed mb-6 font-light">
+            We start with soothing skincare, gentle facial massage, and hydrating serums. Pre-wedding tiredness is washed away so your skin is plump, smooth, and naturally glowing before makeup.
+          </p>
+          <div class="grid grid-cols-2 gap-3 pt-4 border-t border-white/5 text-[11px] font-mono text-gold-champagne">
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-gold"></i>
+              <span>Smooth, Dewy Base</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-gold"></i>
+              <span>Zero Caking or Patchiness</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="philosophy-card glass-card rounded-3xl p-8 md:p-10 border border-gold/15 hover:border-gold/40 transition-all duration-500 relative overflow-hidden group">
+          <div class="flex items-center justify-between border-b border-white/5 pb-4 mb-6">
+            <span class="text-xs font-mono tracking-widest text-gold uppercase">STEP 02 // COLOR HARMONY</span>
+            <span class="text-2xl font-serif text-gold/40 group-hover:text-gold transition-colors">02</span>
+          </div>
+          <h3 class="text-2xl font-serif text-editorial-body font-normal mb-3">
+            Custom Shade & Jewellery Matching
+          </h3>
+          <p class="text-sm text-editorial-muted leading-relaxed mb-6 font-light">
+            We custom-blend foundation shades to match your exact skin undertone. We also harmonize your lip and eye tones to complement your lehenga color, Kundan, Polki, and bridal jewellery.
+          </p>
+          <div class="grid grid-cols-2 gap-3 pt-4 border-t border-white/5 text-[11px] font-mono text-gold-champagne">
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-gold"></i>
+              <span>True-to-Skin Shade Match</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-gold"></i>
+              <span>Complements Your Outfit & Jewels</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="philosophy-card glass-card rounded-3xl p-8 md:p-10 border border-gold/15 hover:border-gold/40 transition-all duration-500 relative overflow-hidden group">
+          <div class="flex items-center justify-between border-b border-white/5 pb-4 mb-6">
+            <span class="text-xs font-mono tracking-widest text-gold uppercase">STEP 03 // 18-HOUR LONGEVITY</span>
+            <span class="text-2xl font-serif text-gold/40 group-hover:text-gold transition-colors">03</span>
+          </div>
+          <h3 class="text-2xl font-serif text-editorial-body font-normal mb-3">
+            All-Day Sweat & Tear-Proof Seal
+          </h3>
+          <p class="text-sm text-editorial-muted leading-relaxed mb-6 font-light">
+            Our specialized multi-layer setting technique locks your makeup for up to 18 hours. It resists heat from the mandap fire, humidity during outdoor pheras, and happy tears during the Vidaai.
+          </p>
+          <div class="grid grid-cols-2 gap-3 pt-4 border-t border-white/5 text-[11px] font-mono text-gold-champagne">
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-gold"></i>
+              <span>Mandap Heat Resistant</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-gold"></i>
+              <span>Vidaai Tear-Proof Lock</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- SECTION: WHY CHOOSE US (GROUNDED IN REAL CLIENT PRAISE)                   -->
+  <!-- ========================================================================= -->
+  <section id="distinction" class="py-24 md:py-36 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-14 md:mb-20">
+      <div class="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-gold uppercase mb-3">
+        <span class="w-4 h-[1px] bg-gold"></span>
+        <span>02 // WHY BRIDES CHOOSE MAITREE</span>
+        <span class="w-4 h-[1px] bg-gold"></span>
+      </div>
+      <h2 class="text-3xl sm:text-5xl font-serif font-light text-editorial-body">
+        Why Brides Choose Us. <br />
+        <span class="italic gold-gradient-text font-normal">Authentic Artistry, Comfort & Perfection.</span>
+      </h2>
+      <p class="mt-4 text-sm md:text-base text-editorial-muted font-light leading-relaxed">
+        Every bride deserves to look breathtaking and feel completely comfortable. Here is why brides trust MUA Maitree Das for their biggest days.
+      </p>
+    </div>
+
+    <!-- 4-Card Asymmetric Bento Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8">
+      
+      <!-- Card 1: Natural Second-Skin Base (Span 7 - Large Feature Card) -->
+      <div class="distinction-card lg:col-span-7 glass-card rounded-3xl p-8 sm:p-10 border border-gold/20 hover:border-gold/50 transition-all duration-500 relative overflow-hidden group flex flex-col justify-between shadow-gold-subtle">
+        <div class="absolute -right-16 -top-16 w-60 h-60 bg-gold/10 rounded-full blur-[80px] pointer-events-none group-hover:bg-gold/20 transition-all duration-700"></div>
+        
+        <div>
+          <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+            <div class="flex items-center gap-2 text-xs font-mono tracking-widest text-gold uppercase">
+              <i data-lucide="sparkles" class="w-4 h-4 text-gold"></i>
+              <span>PILLAR 01 // NATURAL RADIANCE</span>
+            </div>
+            <span class="text-xs font-mono px-3 py-1 rounded-full bg-gold/10 text-gold border border-gold/30">NON-CAKEY FINISH</span>
+          </div>
+
+          <h3 class="text-2xl sm:text-3xl font-serif font-normal text-editorial-body mb-4 group-hover:text-gold transition-colors">
+            Natural, Lightweight Second-Skin Glow
+          </h3>
+
+          <p class="text-sm text-editorial-muted font-light leading-relaxed mb-8">
+            Your makeup should never feel like a mask. Maitree specializes in lightweight, breathable HD bases that let your natural skin breathe, look radiant in natural daylight, and never crease or look powdery in 4K photography.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-white/5 text-xs font-mono text-gold-champagne">
+          <div class="flex items-center gap-2.5">
+            <div class="w-5 h-5 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold">
+              <i data-lucide="check" class="w-3 h-3"></i>
+            </div>
+            <span>Weightless All-Night Wear</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-5 h-5 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold">
+              <i data-lucide="check" class="w-3 h-3"></i>
+            </div>
+            <span>Zero Flashback Under Cameras</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-5 h-5 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold">
+              <i data-lucide="check" class="w-3 h-3"></i>
+            </div>
+            <span>Skin-Tone Exact Custom Blending</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-5 h-5 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold">
+              <i data-lucide="check" class="w-3 h-3"></i>
+            </div>
+            <span>Mandap Heat & Tear-Proof Seal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Signature Hand-Painted Chandan & Draping (Span 5 - Vertical Feature Card) -->
+      <div class="distinction-card lg:col-span-5 glass-card rounded-3xl p-8 sm:p-10 border border-gold/20 hover:border-gold/50 transition-all duration-500 relative overflow-hidden group flex flex-col justify-between">
+        <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-gold/5 rounded-full blur-[70px] pointer-events-none group-hover:bg-gold/15 transition-all"></div>
+        
+        <div>
+          <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+            <div class="flex items-center gap-2 text-xs font-mono tracking-widest text-gold uppercase">
+              <i data-lucide="palette" class="w-4 h-4 text-gold"></i>
+              <span>PILLAR 02 // HERITAGE ARTISTRY</span>
+            </div>
+            <span class="text-xs font-mono px-3 py-1 rounded-full bg-gold/10 text-gold border border-gold/30">HAND-PAINTED</span>
+          </div>
+
+          <h3 class="text-2xl sm:text-3xl font-serif font-normal text-editorial-body mb-4 group-hover:text-gold transition-colors">
+            Signature Chandan Art & Draping
+          </h3>
+
+          <p class="text-sm text-editorial-muted font-light leading-relaxed mb-6">
+            Mastery over authentic Bengali bridal aesthetics: fine, symmetrical hand-painted Chandan motifs, secure Mukut/Topor pinning, and flawless Benarasi saree & dupatta draping.
+          </p>
+        </div>
+
+        <div class="space-y-3 pt-6 border-t border-white/5 text-xs font-mono text-gold-champagne">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold"></i>
+            <span>Intricate White & Red Chandan Motifs</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold"></i>
+            <span>Comfortable Topor, Mukut & Veil Setting</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: 100% Authentic Luxury Vanity (Span 5 - Vertical Feature Card) -->
+      <div class="distinction-card lg:col-span-5 glass-card rounded-3xl p-8 sm:p-10 border border-gold/20 hover:border-gold/50 transition-all duration-500 relative overflow-hidden group flex flex-col justify-between">
+        <div class="absolute -left-10 -top-10 w-48 h-48 bg-gold/5 rounded-full blur-[70px] pointer-events-none group-hover:bg-gold/15 transition-all"></div>
+        
+        <div>
+          <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+            <div class="flex items-center gap-2 text-xs font-mono tracking-widest text-gold uppercase">
+              <i data-lucide="gem" class="w-4 h-4 text-gold"></i>
+              <span>PILLAR 03 // CERTIFIED LUXURY</span>
+            </div>
+            <span class="text-xs font-mono px-3 py-1 rounded-full bg-gold/10 text-gold border border-gold/30">ORIGINAL KITS</span>
+          </div>
+
+          <h3 class="text-2xl sm:text-3xl font-serif font-normal text-editorial-body mb-4 group-hover:text-gold transition-colors">
+            100% Authentic Global Vanity Kit
+          </h3>
+
+          <p class="text-sm text-editorial-muted font-light leading-relaxed mb-6">
+            Zero duplicate or local substitute products. Exclusively utilizing verified, skin-safe formulations from MAC, Dior, Charlotte Tilbury, NARS, Huda Beauty, and Anastasia Beverly Hills.
+          </p>
+        </div>
+
+        <div class="space-y-3 pt-6 border-t border-white/5 text-xs font-mono text-gold-champagne">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold"></i>
+            <span>100% Original Global Luxury Formulations</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold"></i>
+            <span>Strict Brush & Sponge Sanitization</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Warm, Calming & Punctual Care (Span 7 - Large Feature Card) -->
+      <div class="distinction-card lg:col-span-7 glass-card rounded-3xl p-8 sm:p-10 border border-gold/20 hover:border-gold/50 transition-all duration-500 relative overflow-hidden group flex flex-col justify-between shadow-gold-subtle">
+        <div class="absolute -right-16 -bottom-16 w-60 h-60 bg-gold/10 rounded-full blur-[80px] pointer-events-none group-hover:bg-gold/20 transition-all duration-700"></div>
+        
+        <div>
+          <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+            <div class="flex items-center gap-2 text-xs font-mono tracking-widest text-gold uppercase">
+              <i data-lucide="heart-handshake" class="w-4 h-4 text-gold"></i>
+              <span>PILLAR 04 // BRIDAL EXPERIENCE</span>
+            </div>
+            <span class="text-xs font-mono px-3 py-1 rounded-full bg-gold/10 text-gold border border-gold/30">STRESS-FREE CARE</span>
+          </div>
+
+          <h3 class="text-2xl sm:text-3xl font-serif font-normal text-editorial-body mb-4 group-hover:text-gold transition-colors">
+            Warm, Calming & Punctual Experience
+          </h3>
+
+          <p class="text-sm text-editorial-muted font-light leading-relaxed mb-8">
+            Your wedding morning should be peaceful, joyful, and memorable. Maitree arrives on time, works patiently without rushing, listens attentively to your wishes, and ensures you feel completely relaxed until your final photo.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-white/5 text-xs font-mono text-gold-champagne">
+          <div class="flex items-center gap-2.5">
+            <div class="w-5 h-5 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold">
+              <i data-lucide="check" class="w-3 h-3"></i>
+            </div>
+            <span>Punctual On-Time Venue Arrival</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-5 h-5 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold">
+              <i data-lucide="check" class="w-3 h-3"></i>
+            </div>
+            <span>Friendly, Patient & Attentive Guidance</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-5 h-5 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold">
+              <i data-lucide="check" class="w-3 h-3"></i>
+            </div>
+            <span>One Bride Per Booking Date Focus</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-5 h-5 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold">
+              <i data-lucide="check" class="w-3 h-3"></i>
+            </div>
+            <span>Final Touch-Up Support Before Entry</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- SECTION: INTERACTIVE BEFORE/AFTER TEXTURE COMPARATOR                      -->
+  <!-- ========================================================================= -->
+  <section id="transformation" class="py-24 md:py-36 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto relative z-10">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+      <div class="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-gold uppercase mb-3">
+        <span class="w-4 h-[1px] bg-gold"></span>
+        <span>03 // REAL BRIDAL TRANSFORMATION</span>
+        <span class="w-4 h-[1px] bg-gold"></span>
+      </div>
+      <h2 class="text-3xl sm:text-5xl font-serif font-light text-editorial-body">
+        Real Skin, Real Radiance. <br />
+        <span class="italic gold-gradient-text font-normal">Zero Heavy Filters.</span>
+      </h2>
+      <p class="mt-4 text-sm md:text-base text-editorial-muted font-light">
+        Drag the gold slider to see the transformation from natural skin preparation to a radiant, finished bridal glow—preserving real skin texture without synthetic blurring.
+      </p>
+    </div>
+
+    <!-- Split-Screen Interactive Slider Widget -->
+    <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/9] max-h-[640px] rounded-3xl overflow-hidden glass-card border border-gold/30 shadow-[0_20px_60px_rgba(0,0,0,0.9)] slider-img-container select-none cursor-ew-resize" id="comparison-container">
+      
+      <!-- Layer 1 (Full): Raw Canvas -->
+      <div class="absolute inset-0 w-full h-full">
+        <img 
+          src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1888&auto=format&fit=crop" 
+          alt="Raw Canvas Skin Prep" 
+          class="w-full h-full object-cover object-center filter grayscale-[30%] contrast-110"
+        />
+        <!-- Raw Label -->
+        <div class="absolute bottom-6 left-6 px-4 py-2 rounded-full glass-card border border-white/20 text-xs font-mono uppercase tracking-widest text-editorial-body flex items-center gap-2 shadow-lg backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-editorial-muted"></span>
+          <span>Before: Natural Canvas</span>
+        </div>
+      </div>
+
+      <!-- Layer 2 (Clipped): Finished Couture HD Bridal Radiance -->
+      <div class="absolute inset-0 w-full h-full overflow-hidden transition-none" id="clipped-after-layer" style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);">
+        <img 
+          src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=1974&auto=format&fit=crop" 
+          alt="Haute Couture Finished Bridal Glow" 
+          class="w-full h-full object-cover object-center"
+        />
+        <!-- After Label -->
+        <div class="absolute bottom-6 right-6 px-4 py-2 rounded-full glass-card border border-gold/40 text-xs font-mono uppercase tracking-widest text-gold-champagne flex items-center gap-2 shadow-lg backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+          <span>After: Radiant Bridal Glow</span>
+        </div>
+      </div>
+
+      <!-- Center Divider Line & Draggable Handle Knob -->
+      <div class="absolute top-0 bottom-0 w-1 bg-gradient-to-b from-gold-light via-gold to-gold-dark z-20 pointer-events-none shadow-[0_0_15px_rgba(212,175,55,0.8)]" id="slider-divider" style="left: 50%;">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-obsidian-card border-2 border-gold shadow-[0_0_25px_rgba(212,175,55,0.7)] flex items-center justify-center text-gold cursor-grab active:cursor-grabbing transition-transform group-hover:scale-110">
+          <i data-lucide="chevrons-left-right" class="w-5 h-5"></i>
+        </div>
+      </div>
+
+      <!-- Range Input overlay for keyboard / accessibility -->
+      <input 
+        type="range" 
+        min="0" 
+        max="100" 
+        value="50" 
+        id="comparator-range-input" 
+        class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30" 
+        aria-label="Comparison slider percentage"
+      />
+    </div>
+
+    <!-- Comparator Info Strip -->
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-editorial-muted">
+      <div class="flex items-center gap-2">
+        <i data-lucide="sparkle" class="w-4 h-4 text-gold"></i>
+        <span>Preserving real 4K skin texture — authentic bridal finish without artificial blurring</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-gold-champagne">Position: <strong id="slider-percentage-text" class="text-gold">50%</strong></span>
+        <span class="text-white/20">|</span>
+        <span>Drag Handle to Compare</span>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- SECTION: REAL BRIDES. REAL LOOKS. (AUTHENTIC CLIENT SHOWCASE)             -->
+  <!-- ========================================================================= -->
+  <section id="reallooks" class="py-24 md:py-36 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
+    
+    <!-- Section Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 md:mb-20 gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-gold uppercase mb-3">
+          <i data-lucide="camera" class="w-3.5 h-3.5 text-gold"></i>
+          <span>REAL BRIDES. REAL LOOKS.</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-serif font-light text-editorial-body">
+          Real Clients. <br />
+          <span class="italic gold-gradient-text font-normal">Timeless Transformations.</span>
+        </h2>
+      </div>
+      <div class="max-w-md">
+        <p class="text-sm text-editorial-muted font-light leading-relaxed">
+          Explore authentic makeovers from our real brides and clients for their wedding celebrations. Each look is customized to skin tone, jewellery, and personal comfort.
+        </p>
+        <a href="https://instagram.com/maitrees_makeover" target="_blank" class="inline-flex items-center gap-2 text-xs font-mono text-gold hover:underline mt-3">
+          <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+          <span>View full client gallery on @maitrees_makeover</span>
+          <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- 4-Card Client Showcase Grid with Real Downloaded Photos -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      <!-- Real Bride 1: Traditional Bengali Biye (Authentic IG Post: DcA19CmD5QV) -->
+      <a href="https://www.instagram.com/p/DcA19CmD5QV/" target="_blank" class="reallook-card block glass-card rounded-3xl overflow-hidden border border-gold/20 hover:border-gold/50 transition-all duration-500 group flex flex-col justify-between shadow-gold-subtle">
+        <div class="relative aspect-[4/5] overflow-hidden bg-obsidian-surface">
+          <img 
+            src="images/ig_5_DcA19CmD5QV.jpg" 
+            alt="Maitree's Signature Traditional Bengali Bride" 
+            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/10 to-transparent"></div>
+          
+          <div class="absolute top-4 left-4">
+            <span class="px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-gold/30 text-[10px] font-mono text-gold uppercase tracking-wider">
+              AUTHENTIC BRIDE
+            </span>
+          </div>
+
+          <div class="absolute bottom-4 left-4 right-4 text-xs font-mono text-editorial-body">
+            <div class="font-serif text-lg text-white font-medium">Traditional Bengali Bride</div>
+            <div class="text-[11px] text-gold-champagne mt-0.5">Maitree’s Signature Makeover ✦</div>
+          </div>
+        </div>
+
+        <div class="p-5 flex flex-col justify-between flex-1">
+          <p class="text-xs text-editorial-muted font-light leading-relaxed mb-4">
+            Intricate hand-painted Chandan art, sculpted eyes, and traditional Benarasi draping crafted for ceremonial glow.
+          </p>
+          <div class="pt-3 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-gold-champagne/80">
+            <span class="flex items-center gap-1.5"><i data-lucide="instagram" class="w-3 h-3 text-gold"></i> @maitrees_makeover</span>
+            <span class="text-gold">View Post ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Real Bride 2: Tanushree's Royal Reception Look (Authentic IG Post: DbsAgZejycW) -->
+      <a href="https://www.instagram.com/p/DbsAgZejycW/" target="_blank" class="reallook-card block glass-card rounded-3xl overflow-hidden border border-gold/20 hover:border-gold/50 transition-all duration-500 group flex flex-col justify-between shadow-gold-subtle">
+        <div class="relative aspect-[4/5] overflow-hidden bg-obsidian-surface">
+          <img 
+            src="images/ig_12_DbsAgZejycW.jpg" 
+            alt="Tanushree's Royal Reception Look by MUA Maitree Das" 
+            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/10 to-transparent"></div>
+          
+          <div class="absolute top-4 left-4">
+            <span class="px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-gold/30 text-[10px] font-mono text-gold uppercase tracking-wider">
+              RECEPTION LOOK
+            </span>
+          </div>
+
+          <div class="absolute bottom-4 left-4 right-4 text-xs font-mono text-editorial-body">
+            <div class="font-serif text-lg text-white font-medium">Tanushree's Reception</div>
+            <div class="text-[11px] text-gold-champagne mt-0.5">Grand Evening Reception Glam</div>
+          </div>
+        </div>
+
+        <div class="p-5 flex flex-col justify-between flex-1">
+          <p class="text-xs text-editorial-muted font-light leading-relaxed mb-4">
+            Luminous champagne dewy base, soft halo eye makeup, defined lips, and elegant bridal hair setting.
+          </p>
+          <div class="pt-3 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-gold-champagne/80">
+            <span class="flex items-center gap-1.5"><i data-lucide="instagram" class="w-3 h-3 text-gold"></i> @maitrees_makeover</span>
+            <span class="text-gold">View Post ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Real Client 3: 6th July Bride (Authentic IG Post: Db5VdWGj4Lk) -->
+      <a href="https://www.instagram.com/p/Db5VdWGj4Lk/" target="_blank" class="reallook-card block glass-card rounded-3xl overflow-hidden border border-gold/20 hover:border-gold/50 transition-all duration-500 group flex flex-col justify-between shadow-gold-subtle">
+        <div class="relative aspect-[4/5] overflow-hidden bg-obsidian-surface">
+          <img 
+            src="images/ig_7_Db5VdWGj4Lk.jpg" 
+            alt="Wedding Day Makeover by MUA Maitree Das" 
+            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/10 to-transparent"></div>
+          
+          <div class="absolute top-4 left-4">
+            <span class="px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-gold/30 text-[10px] font-mono text-gold uppercase tracking-wider">
+              BRIDAL GLOW
+            </span>
+          </div>
+
+          <div class="absolute bottom-4 left-4 right-4 text-xs font-mono text-editorial-body">
+            <div class="font-serif text-lg text-white font-medium">Wedding Day Makeover</div>
+            <div class="text-[11px] text-gold-champagne mt-0.5">Radiant High-Definition Finish</div>
+          </div>
+        </div>
+
+        <div class="p-5 flex flex-col justify-between flex-1">
+          <p class="text-xs text-editorial-muted font-light leading-relaxed mb-4">
+            Flawless skin preparation, signature kohl eyes, and perfectly matched tones for an unforgettable bridal aura.
+          </p>
+          <div class="pt-3 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-gold-champagne/80">
+            <span class="flex items-center gap-1.5"><i data-lucide="instagram" class="w-3 h-3 text-gold"></i> @maitrees_makeover</span>
+            <span class="text-gold">View Post ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Real Client 4: Reception Bride (Authentic IG Post: DbtHo7Hj9n5) -->
+      <a href="https://www.instagram.com/p/DbtHo7Hj9n5/" target="_blank" class="reallook-card block glass-card rounded-3xl overflow-hidden border border-gold/20 hover:border-gold/50 transition-all duration-500 group flex flex-col justify-between shadow-gold-subtle">
+        <div class="relative aspect-[4/5] overflow-hidden bg-obsidian-surface">
+          <img 
+            src="images/ig_11_DbtHo7Hj9n5.jpg" 
+            alt="Reception Bride by Maitree's Makeover" 
+            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/10 to-transparent"></div>
+          
+          <div class="absolute top-4 left-4">
+            <span class="px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-gold/30 text-[10px] font-mono text-gold uppercase tracking-wider">
+              ROYAL GLAM
+            </span>
+          </div>
+
+          <div class="absolute bottom-4 left-4 right-4 text-xs font-mono text-editorial-body">
+            <div class="font-serif text-lg text-white font-medium">Grand Reception Glam</div>
+            <div class="text-[11px] text-gold-champagne mt-0.5">Evening Red Carpet Radiance</div>
+          </div>
+        </div>
+
+        <div class="p-5 flex flex-col justify-between flex-1">
+          <p class="text-xs text-editorial-muted font-light leading-relaxed mb-4">
+            Polished contouring, luminous highlighting, and sweat-proof lock created for wedding reception celebration.
+          </p>
+          <div class="pt-3 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-gold-champagne/80">
+            <span class="flex items-center gap-1.5"><i data-lucide="instagram" class="w-3 h-3 text-gold"></i> @maitrees_makeover</span>
+            <span class="text-gold">View Post ↗</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- SECTION: BEHIND THE BEAUTY // REELS & LOOKS IN MOTION                     -->
+  <!-- ========================================================================= -->
+  <section id="reels" class="py-24 md:py-36 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-14 md:mb-20">
+      <div class="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-gold uppercase mb-3">
+        <i data-lucide="play-circle" class="w-4 h-4 text-gold animate-pulse"></i>
+        <span>BEHIND THE BEAUTY // REELS IN MOTION</span>
+      </div>
+      <h2 class="text-3xl sm:text-5xl font-serif font-light text-editorial-body">
+        See the Looks in Motion. <br />
+        <span class="italic gold-gradient-text font-normal">Play Real Transformations Directly Here.</span>
+      </h2>
+      <p class="mt-4 text-sm md:text-base text-editorial-muted font-light leading-relaxed">
+        Click or tap any reel to play the authentic video directly on our website, toggle sound, or open in full-screen cinema view.
+      </p>
+    </div>
+
+    <!-- 4 Vertical 9:16 In-Website Video Reel Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      <!-- Reel Card 1: Reception Bride Transformation -->
+      <div class="reel-card block group rounded-3xl overflow-hidden glass-card border border-gold/20 hover:border-gold/60 transition-all duration-500 relative shadow-gold-subtle select-none cursor-pointer" onclick="handleReelCardClick(0)">
+        <div class="relative aspect-[9/16] overflow-hidden bg-obsidian-surface">
+          <!-- Video Element -->
+          <video 
+            id="inline-reel-0" 
+            src="videos/reel_DcbOACdiccU.mp4" 
+            poster="images/ig_2_DcbOACdiccU.jpg" 
+            playsinline 
+            loop 
+            muted 
+            preload="metadata"
+            class="w-full h-full object-cover object-center"
+          ></video>
+
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent pointer-events-none"></div>
+          
+          <!-- Top Reel Controls Bar -->
+          <div class="absolute top-4 left-4 right-4 flex items-center justify-between z-20">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-md text-[10px] font-mono text-gold border border-gold/30 flex items-center gap-1.5 shadow-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+              <span id="reel-status-0">VIDEO REEL</span>
+            </span>
+
+            <div class="flex items-center gap-2">
+              <!-- Audio Mute/Unmute Button -->
+              <button 
+                type="button" 
+                onclick="toggleCardAudio(0, event)" 
+                class="w-8 h-8 rounded-full bg-obsidian/85 backdrop-blur-md border border-gold/40 text-gold flex items-center justify-center hover:bg-gold hover:text-obsidian transition-all shadow-md" 
+                title="Toggle Sound"
+                aria-label="Toggle Sound"
+              >
+                <i data-lucide="volume-x" class="w-3.5 h-3.5" id="audio-icon-0"></i>
+              </button>
+
+              <!-- Theater Fullscreen Button -->
+              <button 
+                type="button" 
+                onclick="openReelTheater(0, event)" 
+                class="w-8 h-8 rounded-full bg-obsidian/85 backdrop-blur-md border border-gold/40 text-gold flex items-center justify-center hover:bg-gold hover:text-obsidian transition-all shadow-md" 
+                title="Full Screen Cinema"
+                aria-label="Full Screen Cinema"
+              >
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Center Play/Pause Floating Icon -->
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-10 transition-all duration-300" id="play-overlay-0">
+            <div class="w-14 h-14 rounded-full bg-obsidian/80 backdrop-blur-md border border-gold/50 flex items-center justify-center text-gold group-hover:scale-110 group-hover:bg-gold group-hover:text-obsidian transition-all shadow-[0_0_30px_rgba(212,175,55,0.5)]">
+              <i data-lucide="play" class="w-6 h-6 fill-current translate-x-0.5" id="play-icon-0"></i>
+            </div>
+          </div>
+
+          <!-- Bottom Caption Overlay -->
+          <div class="absolute bottom-4 left-4 right-4 z-20 pointer-events-none">
+            <div class="text-xs font-serif text-white font-medium group-hover:text-gold transition-colors">
+              Reception Bride Transformation ✦
+            </div>
+            <div class="flex items-center justify-between text-[10px] font-mono text-gold-champagne/80 mt-1">
+              <span>8th July Grand Reception</span>
+              <span class="flex items-center gap-1 text-gold"><i data-lucide="play-circle" class="w-3 h-3 text-gold"></i> Tap to Play</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reel Card 2: Engagement Look -->
+      <div class="reel-card block group rounded-3xl overflow-hidden glass-card border border-gold/20 hover:border-gold/60 transition-all duration-500 relative shadow-gold-subtle select-none cursor-pointer" onclick="handleReelCardClick(1)">
+        <div class="relative aspect-[9/16] overflow-hidden bg-obsidian-surface">
+          <!-- Video Element -->
+          <video 
+            id="inline-reel-1" 
+            src="videos/reel_DcXuUHtvhOS.mp4" 
+            poster="images/ig_3_DcXuUHtvhOS.jpg" 
+            playsinline 
+            loop 
+            muted 
+            preload="metadata"
+            class="w-full h-full object-cover object-center"
+          ></video>
+
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent pointer-events-none"></div>
+          
+          <!-- Top Reel Controls Bar -->
+          <div class="absolute top-4 left-4 right-4 flex items-center justify-between z-20">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-md text-[10px] font-mono text-gold border border-gold/30 flex items-center gap-1.5 shadow-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+              <span id="reel-status-1">VIDEO REEL</span>
+            </span>
+
+            <div class="flex items-center gap-2">
+              <button 
+                type="button" 
+                onclick="toggleCardAudio(1, event)" 
+                class="w-8 h-8 rounded-full bg-obsidian/85 backdrop-blur-md border border-gold/40 text-gold flex items-center justify-center hover:bg-gold hover:text-obsidian transition-all shadow-md" 
+                title="Toggle Sound"
+                aria-label="Toggle Sound"
+              >
+                <i data-lucide="volume-x" class="w-3.5 h-3.5" id="audio-icon-1"></i>
+              </button>
+
+              <button 
+                type="button" 
+                onclick="openReelTheater(1, event)" 
+                class="w-8 h-8 rounded-full bg-obsidian/85 backdrop-blur-md border border-gold/40 text-gold flex items-center justify-center hover:bg-gold hover:text-obsidian transition-all shadow-md" 
+                title="Full Screen Cinema"
+                aria-label="Full Screen Cinema"
+              >
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Center Play/Pause Floating Icon -->
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-10 transition-all duration-300" id="play-overlay-1">
+            <div class="w-14 h-14 rounded-full bg-obsidian/80 backdrop-blur-md border border-gold/50 flex items-center justify-center text-gold group-hover:scale-110 group-hover:bg-gold group-hover:text-obsidian transition-all shadow-[0_0_30px_rgba(212,175,55,0.5)]">
+              <i data-lucide="play" class="w-6 h-6 fill-current translate-x-0.5" id="play-icon-1"></i>
+            </div>
+          </div>
+
+          <!-- Bottom Caption Overlay -->
+          <div class="absolute bottom-4 left-4 right-4 z-20 pointer-events-none">
+            <div class="text-xs font-serif text-white font-medium group-hover:text-gold transition-colors">
+              Engagement Glam & Soft Glow ✦
+            </div>
+            <div class="flex items-center justify-between text-[10px] font-mono text-gold-champagne/80 mt-1">
+              <span>Dewy Base & Subtle Liner</span>
+              <span class="flex items-center gap-1 text-gold"><i data-lucide="play-circle" class="w-3 h-3 text-gold"></i> Tap to Play</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reel Card 3: Bride's Joyful Half-Look Reaction -->
+      <div class="reel-card block group rounded-3xl overflow-hidden glass-card border border-gold/20 hover:border-gold/60 transition-all duration-500 relative shadow-gold-subtle select-none cursor-pointer" onclick="handleReelCardClick(2)">
+        <div class="relative aspect-[9/16] overflow-hidden bg-obsidian-surface">
+          <!-- Video Element -->
+          <video 
+            id="inline-reel-2" 
+            src="videos/reel_Db-ofVfvuxv.mp4" 
+            poster="images/ig_6_Db-ofVfvuxv.jpg" 
+            playsinline 
+            loop 
+            muted 
+            preload="metadata"
+            class="w-full h-full object-cover object-center"
+          ></video>
+
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent pointer-events-none"></div>
+          
+          <!-- Top Reel Controls Bar -->
+          <div class="absolute top-4 left-4 right-4 flex items-center justify-between z-20">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-md text-[10px] font-mono text-gold border border-gold/30 flex items-center gap-1.5 shadow-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+              <span id="reel-status-2">VIDEO REEL</span>
+            </span>
+
+            <div class="flex items-center gap-2">
+              <button 
+                type="button" 
+                onclick="toggleCardAudio(2, event)" 
+                class="w-8 h-8 rounded-full bg-obsidian/85 backdrop-blur-md border border-gold/40 text-gold flex items-center justify-center hover:bg-gold hover:text-obsidian transition-all shadow-md" 
+                title="Toggle Sound"
+                aria-label="Toggle Sound"
+              >
+                <i data-lucide="volume-x" class="w-3.5 h-3.5" id="audio-icon-2"></i>
+              </button>
+
+              <button 
+                type="button" 
+                onclick="openReelTheater(2, event)" 
+                class="w-8 h-8 rounded-full bg-obsidian/85 backdrop-blur-md border border-gold/40 text-gold flex items-center justify-center hover:bg-gold hover:text-obsidian transition-all shadow-md" 
+                title="Full Screen Cinema"
+                aria-label="Full Screen Cinema"
+              >
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Center Play/Pause Floating Icon -->
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-10 transition-all duration-300" id="play-overlay-2">
+            <div class="w-14 h-14 rounded-full bg-obsidian/80 backdrop-blur-md border border-gold/50 flex items-center justify-center text-gold group-hover:scale-110 group-hover:bg-gold group-hover:text-obsidian transition-all shadow-[0_0_30px_rgba(212,175,55,0.5)]">
+              <i data-lucide="play" class="w-6 h-6 fill-current translate-x-0.5" id="play-icon-2"></i>
+            </div>
+          </div>
+
+          <!-- Bottom Caption Overlay -->
+          <div class="absolute bottom-4 left-4 right-4 z-20 pointer-events-none">
+            <div class="text-xs font-serif text-white font-medium group-hover:text-gold transition-colors">
+              Bride's Joyful Reaction ✦
+            </div>
+            <div class="flex items-center justify-between text-[10px] font-mono text-gold-champagne/80 mt-1">
+              <span>Pure Client Happiness</span>
+              <span class="flex items-center gap-1 text-gold"><i data-lucide="play-circle" class="w-3 h-3 text-gold"></i> Tap to Play</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reel Card 4: Hair Transformation & Styling -->
+      <div class="reel-card block group rounded-3xl overflow-hidden glass-card border border-gold/20 hover:border-gold/60 transition-all duration-500 relative shadow-gold-subtle select-none cursor-pointer" onclick="handleReelCardClick(3)">
+        <div class="relative aspect-[9/16] overflow-hidden bg-obsidian-surface">
+          <!-- Video Element -->
+          <video 
+            id="inline-reel-3" 
+            src="videos/reel_Dci8rRcv6sT.mp4" 
+            poster="images/ig_1_Dci8rRcv6sT.jpg" 
+            playsinline 
+            loop 
+            muted 
+            preload="metadata"
+            class="w-full h-full object-cover object-center"
+          ></video>
+
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent pointer-events-none"></div>
+          
+          <!-- Top Reel Controls Bar -->
+          <div class="absolute top-4 left-4 right-4 flex items-center justify-between z-20">
+            <span class="px-2.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-md text-[10px] font-mono text-gold border border-gold/30 flex items-center gap-1.5 shadow-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+              <span id="reel-status-3">VIDEO REEL</span>
+            </span>
+
+            <div class="flex items-center gap-2">
+              <button 
+                type="button" 
+                onclick="toggleCardAudio(3, event)" 
+                class="w-8 h-8 rounded-full bg-obsidian/85 backdrop-blur-md border border-gold/40 text-gold flex items-center justify-center hover:bg-gold hover:text-obsidian transition-all shadow-md" 
+                title="Toggle Sound"
+                aria-label="Toggle Sound"
+              >
+                <i data-lucide="volume-x" class="w-3.5 h-3.5" id="audio-icon-3"></i>
+              </button>
+
+              <button 
+                type="button" 
+                onclick="openReelTheater(3, event)" 
+                class="w-8 h-8 rounded-full bg-obsidian/85 backdrop-blur-md border border-gold/40 text-gold flex items-center justify-center hover:bg-gold hover:text-obsidian transition-all shadow-md" 
+                title="Full Screen Cinema"
+                aria-label="Full Screen Cinema"
+              >
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Center Play/Pause Floating Icon -->
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-10 transition-all duration-300" id="play-overlay-3">
+            <div class="w-14 h-14 rounded-full bg-obsidian/80 backdrop-blur-md border border-gold/50 flex items-center justify-center text-gold group-hover:scale-110 group-hover:bg-gold group-hover:text-obsidian transition-all shadow-[0_0_30px_rgba(212,175,55,0.5)]">
+              <i data-lucide="play" class="w-6 h-6 fill-current translate-x-0.5" id="play-icon-3"></i>
+            </div>
+          </div>
+
+          <!-- Bottom Caption Overlay -->
+          <div class="absolute bottom-4 left-4 right-4 z-20 pointer-events-none">
+            <div class="text-xs font-serif text-white font-medium group-hover:text-gold transition-colors">
+              Hair Transformation & Styling ✦
+            </div>
+            <div class="flex items-center justify-between text-[10px] font-mono text-gold-champagne/80 mt-1">
+              <span>Studio Hair Care</span>
+              <span class="flex items-center gap-1 text-gold"><i data-lucide="play-circle" class="w-3 h-3 text-gold"></i> Tap to Play</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Instagram CTA Strip -->
+    <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
+      <button onclick="openReelTheater(0)" class="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-gold text-obsidian font-mono text-xs uppercase font-bold tracking-wider hover:bg-gold-light transition-all duration-300 shadow-gold-glow hover:scale-105 cursor-pointer">
+        <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+        <span>Watch in Fullscreen Cinema Theater</span>
+      </button>
+
+      <a href="https://instagram.com/maitrees_makeover" target="_blank" class="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-gold/15 hover:bg-gold/25 text-gold border border-gold/40 text-xs font-mono uppercase font-bold tracking-wider transition-all duration-300 shadow-gold-subtle hover:scale-105">
+        <i data-lucide="instagram" class="w-4 h-4"></i>
+        <span>Follow @maitrees_makeover</span>
+        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- SECTION 5: RITUAL LOOKBOOK & REPERTOIRE                                  -->
+  <!-- ========================================================================= -->
+  <section id="lookbook" class="py-24 md:py-36 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
+    
+    <!-- Section Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-gold uppercase mb-3">
+          <span class="w-4 h-[1px] bg-gold"></span>
+          <span>03 // OUR SIGNATURE LOOKS</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-serif font-light text-editorial-body">
+          Makeup for Every <br />
+          <span class="italic gold-gradient-text font-normal">Special Celebration</span>
+        </h2>
+      </div>
+      <p class="max-w-md text-sm text-editorial-muted font-light">
+        From soft, glowing makeup for your Mehendi to royal elegance on your wedding day, explore our most requested bridal and party styles.
+      </p>
+    </div>
+
+    <!-- 3-Card Interactive Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- Look 1: Daytime & Mehendi / Haldi -->
+      <div class="lookbook-card group glass-card rounded-3xl overflow-hidden border border-gold/15 glass-card-hover flex flex-col justify-between">
+        <div class="lookbook-img-wrapper relative aspect-[3/4] overflow-hidden bg-obsidian-surface">
+          <img 
+            src="images/ig_3_DcXuUHtvhOS.jpg" 
+            alt="Mehendi & Daytime Ritual Glamour" 
+            class="lookbook-parallax-img w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian-card via-transparent to-transparent pointer-events-none"></div>
+          <div class="absolute top-4 left-4 z-10">
+            <span class="px-3 py-1 rounded-full text-[10px] font-mono tracking-widest uppercase bg-obsidian/80 backdrop-blur-md text-gold border border-gold/30">
+              MEHENDI & HALDI
+            </span>
+          </div>
+        </div>
+        <div class="p-6 md:p-8 flex flex-col flex-grow justify-between">
+          <div>
+            <h3 class="text-2xl font-serif text-editorial-body group-hover:text-gold transition-colors">
+              Sunlit Dewy Glow
+            </h3>
+            <p class="mt-3 text-xs md:text-sm text-editorial-muted leading-relaxed font-light">
+              Fresh glass-like skin, soft flushed cheeks, natural feathered brows, and sweat-proof pastel shimmer—perfect for sunny daytime celebrations.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between">
+            <span class="text-[11px] font-mono text-gold/80">Style: Soft Peony & Warm Champagne</span>
+            <button onclick="openLookModal('Sunlit Dewy Glow', 'Mehendi & Haldi', 'Fresh glass-like skin, soft flushed cheeks, natural feathered brows, and sweat-proof pastel shimmer tailored for sunny daytime events.', ['Tom Ford Shade & Illuminate', 'Charlotte Tilbury Beauty Light Wand in Pinkgasm', 'Dior Backstage Rosy Glow Blush', 'Patrick Ta Major Brow Lamination'])" class="text-xs font-mono text-gold flex items-center gap-1 group-hover:underline">
+              <span>View Products</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Look 2: Sacred Muhurtham & Bengali Biye -->
+      <div class="lookbook-card group glass-card rounded-3xl overflow-hidden border border-gold/20 glass-card-hover flex flex-col justify-between relative shadow-gold-subtle">
+        <div class="absolute top-4 right-4 z-20">
+          <span class="px-3 py-1 rounded-full text-[10px] font-mono tracking-widest uppercase bg-velvet text-gold-light border border-gold/50 shadow-md">
+            MOST POPULAR
+          </span>
+        </div>
+        <div class="lookbook-img-wrapper relative aspect-[3/4] overflow-hidden bg-obsidian-surface">
+          <img 
+            src="images/ig_5_DcA19CmD5QV.jpg" 
+            alt="Sacred Royal Muhurtham & Biye" 
+            class="lookbook-parallax-img w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian-card via-transparent to-transparent pointer-events-none"></div>
+          <div class="absolute top-4 left-4 z-10">
+            <span class="px-3 py-1 rounded-full text-[10px] font-mono tracking-widest uppercase bg-obsidian/80 backdrop-blur-md text-gold border border-gold/30">
+              WEDDING CEREMONY
+            </span>
+          </div>
+        </div>
+        <div class="p-6 md:p-8 flex flex-col flex-grow justify-between">
+          <div>
+            <h3 class="text-2xl font-serif text-editorial-body group-hover:text-gold transition-colors">
+              Royal Heritage Bridal Glow
+            </h3>
+            <p class="mt-3 text-xs md:text-sm text-editorial-muted leading-relaxed font-light">
+              Rich velvet matte lips, softly defined kohl eyes, delicate Chandan art, and a flawless base that looks radiant through ceremonial fire heat.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between">
+            <span class="text-[11px] font-mono text-gold/80">Style: Classic Crimson & Pure Gold</span>
+            <button onclick="openLookModal('Royal Heritage Bridal Glow', 'Wedding Ceremony', 'Rich velvet matte lips, softly defined kohl eyes, delicate Chandan art, and a flawless base that looks radiant through ceremonial fire heat.', ['Pat McGrath MatteTrance Lipstick in Elson', 'NARS Radiant Creamy Concealer', 'Huda Beauty Empowered Eyeshadow Palette', 'MAC 24-Hour Smooth Wear Eye Liner'])" class="text-xs font-mono text-gold flex items-center gap-1 group-hover:underline">
+              <span>View Products</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Look 3: Sangeet & Cocktail Gala -->
+      <div class="lookbook-card group glass-card rounded-3xl overflow-hidden border border-gold/15 glass-card-hover flex flex-col justify-between">
+        <div class="lookbook-img-wrapper relative aspect-[3/4] overflow-hidden bg-obsidian-surface">
+          <img 
+            src="images/ig_11_DbtHo7Hj9n5.jpg" 
+            alt="Sangeet & Cocktail Gala Glamour" 
+            class="lookbook-parallax-img w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian-card via-transparent to-transparent pointer-events-none"></div>
+          <div class="absolute top-4 left-4 z-10">
+            <span class="px-3 py-1 rounded-full text-[10px] font-mono tracking-widest uppercase bg-obsidian/80 backdrop-blur-md text-gold border border-gold/30">
+              SANGEET & RECEPTION
+            </span>
+          </div>
+        </div>
+        <div class="p-6 md:p-8 flex flex-col flex-grow justify-between">
+          <div>
+            <h3 class="text-2xl font-serif text-editorial-body group-hover:text-gold transition-colors">
+              Glamorous Evening Cut-Crease
+            </h3>
+            <p class="mt-3 text-xs md:text-sm text-editorial-muted leading-relaxed font-light">
+              Sparkling cut-crease eye makeup, sculpted cheekbones, and glossy nude lips designed to shine under party lights and on the dance floor.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between">
+            <span class="text-[11px] font-mono text-gold/80">Style: Warm Bronze & Diamond Shimmer</span>
+            <button onclick="openLookModal('Glamorous Evening Cut-Crease', 'Sangeet & Reception', 'Sparkling cut-crease eye makeup, sculpted cheekbones, and glossy nude lips designed to shine under party lights and on the dance floor.', ['Natasha Denona Glam Palette', 'Fenty Beauty Match Stix Contour', 'Hourglass Ambient Lighting Powder', 'Charlotte Tilbury Pillow Talk Medium'])" class="text-xs font-mono text-gold flex items-center gap-1 group-hover:underline">
+              <span>View Products</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- SECTION 6: THE PROFESSIONAL ARTISTRY ACADEMY & MASTERCLASSES              -->
+  <!-- ========================================================================= -->
+  <section id="academy" class="py-24 md:py-36 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
+    
+    <!-- Academy Banner Box -->
+    <div class="relative rounded-3xl glass-card border border-gold/30 p-8 sm:p-12 md:p-16 overflow-hidden">
+      
+      <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-gold/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+      <!-- Top Badge -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gold/15 pb-8 mb-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-xs font-mono text-gold tracking-widest uppercase">
+          <i data-lucide="award" class="w-4 h-4"></i>
+          <span>✦ ISO CERTIFIED MAKEUP ACADEMY</span>
+        </div>
+        <div class="text-xs font-mono text-editorial-muted tracking-wider">
+          NEXT BATCH: <span class="text-gold font-bold">OCTOBER 2026</span> (ONLY 12 SEATS PER BATCH)
+        </div>
+      </div>
+
+      <!-- Main Headline -->
+      <div class="max-w-3xl">
+        <h2 class="text-3xl sm:text-5xl font-serif font-light text-editorial-body leading-tight">
+          Learn the Art of <br />
+          <span class="italic gold-gradient-text font-normal">Professional Bridal Makeup</span>
+        </h2>
+        <p class="mt-4 text-sm md:text-base text-editorial-muted font-light leading-relaxed">
+          Whether you want to launch a successful career as a bridal makeup artist or simply master your own everyday glam, our hands-on courses give you real-world skills, live practice, and confidence.
+        </p>
+      </div>
+
+      <!-- 3 Course Cards -->
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Course 1: 4-Week Master Bridal Certification -->
+        <div class="academy-course-card border-beam-container glass-card rounded-2xl p-6 md:p-7 border border-gold/20 flex flex-col justify-between relative group hover:border-gold transition-all duration-300">
+          <div>
+            <div class="flex justify-between items-center text-xs font-mono text-gold uppercase mb-3">
+              <span>COMPLETE DIPLOMA</span>
+              <span>4 WEEKS</span>
+            </div>
+            <h3 class="text-xl font-serif font-medium text-editorial-body group-hover:text-gold transition-colors">
+              Master Bridal Certification
+            </h3>
+            <p class="text-xs text-editorial-muted mt-2 leading-relaxed">
+              Complete step-by-step training covering North Indian, South Indian, and Bengali bridal looks, vanity kit setup, client handling, and a professional photoshoot for your portfolio.
+            </p>
+            <ul class="mt-4 space-y-2 text-[11px] font-mono text-gold-champagne academy-checklist">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i> 12+ Live Model Practice Sessions</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i> Professional Portfolio Photoshoot Included</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i> Bridal Business & Pricing Masterclass</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5">
+            <a href="https://wa.me/918670083973?text=Hello%20Maitree%20Academy,%20I%20am%20interested%20in%20enrolling%20in%20the%204-Week%20Master%20Bridal%20Certification." target="_blank" class="w-full py-2.5 rounded-xl bg-gold/20 hover:bg-gold text-gold hover:text-obsidian text-xs font-mono uppercase font-bold tracking-wider flex items-center justify-center gap-2 transition-all">
+              <span>Enroll in 4-Week Course</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Course 2: 7-Day Celebrity Eye Artistry -->
+        <div class="academy-course-card border-beam-container glass-card rounded-2xl p-6 md:p-7 border border-gold/20 flex flex-col justify-between relative group hover:border-gold transition-all duration-300">
+          <div>
+            <div class="flex justify-between items-center text-xs font-mono text-gold uppercase mb-3">
+              <span>INTENSIVE WORKSHOP</span>
+              <span>7 DAYS</span>
+            </div>
+            <h3 class="text-xl font-serif font-medium text-editorial-body group-hover:text-gold transition-colors">
+              Celebrity Eye & Liner Masterclass
+            </h3>
+            <p class="text-xs text-editorial-muted mt-2 leading-relaxed">
+              Master the most popular eye makeup looks: cut-crease, halo glitter eyes, smokey eyes, false lash application, and perfect winged eyeliner for all eye shapes.
+            </p>
+            <ul class="mt-4 space-y-2 text-[11px] font-mono text-gold-champagne academy-checklist">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i> 6 Trending Eye Makeup Styles</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i> Glitter & Shimmer Blending Skills</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i> Lash Layering & Eyeliner Mastery</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5">
+            <a href="https://wa.me/918670083973?text=Hello%20Maitree%20Academy,%20I%20am%20interested%20in%20the%207-Day%20Eye%20Artistry%20Masterclass." target="_blank" class="w-full py-2.5 rounded-xl bg-gold/20 hover:bg-gold text-gold hover:text-obsidian text-xs font-mono uppercase font-bold tracking-wider flex items-center justify-center gap-2 transition-all">
+              <span>Enroll in 7-Day Class</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Course 3: 2-Day Personal Executive Grooming -->
+        <div class="academy-course-card border-beam-container glass-card rounded-2xl p-6 md:p-7 border border-gold/20 flex flex-col justify-between relative group hover:border-gold transition-all duration-300">
+          <div>
+            <div class="flex justify-between items-center text-xs font-mono text-gold uppercase mb-3">
+              <span>WEEKEND WORKSHOP</span>
+              <span>2 DAYS</span>
+            </div>
+            <h3 class="text-xl font-serif font-medium text-editorial-body group-hover:text-gold transition-colors">
+              Self Makeup & Grooming Workshop
+            </h3>
+            <p class="text-xs text-editorial-muted mt-2 leading-relaxed">
+              Designed for brides-to-be, working women, and makeup lovers. Learn how to do your own makeup effortlessly for work, parties, and festive occasions.
+            </p>
+            <ul class="mt-4 space-y-2 text-[11px] font-mono text-gold-champagne academy-checklist">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i> Personal Makeup Bag Review & Fix</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i> 15-Minute Everyday Glow Routine</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i> Quick Day-to-Party Glam Transition</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5">
+            <a href="https://wa.me/918670083973?text=Hello%20Maitree%20Academy,%20I%20am%20interested%20in%20the%202-Day%20Personal%20Grooming%20Workshop." target="_blank" class="w-full py-2.5 rounded-xl bg-gold/20 hover:bg-gold text-gold hover:text-obsidian text-xs font-mono uppercase font-bold tracking-wider flex items-center justify-center gap-2 transition-all">
+              <span>Book Personal Workshop</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Infinite Luxury Brand Marquee Kit Strip -->
+      <div class="mt-16 pt-8 border-t border-white/10 overflow-hidden">
+        <div class="text-center mb-6">
+          <span class="text-[10px] font-mono tracking-widest-plus text-gold uppercase">PREMIUM INTERNATIONAL BRANDS USED IN OUR ACADEMY & BRIDAL KITS</span>
+        </div>
+        <div class="relative w-full overflow-hidden">
+          <div class="animate-marquee flex items-center gap-12 sm:gap-20 text-editorial-muted/60 font-serif text-lg sm:text-xl tracking-widest uppercase">
+            <span>CHARLOTTE TILBURY</span>
+            <span>✦</span>
+            <span>DIOR BACKSTAGE</span>
+            <span>✦</span>
+            <span>PAT MCGRATH LABS</span>
+            <span>✦</span>
+            <span>TOM FORD BEAUTY</span>
+            <span>✦</span>
+            <span>NARS COSMETICS</span>
+            <span>✦</span>
+            <span>HUDA BEAUTY</span>
+            <span>✦</span>
+            <span>LAURA MERCIER</span>
+            <span>✦</span>
+            <span>MAC PRO</span>
+            <span>✦</span>
+            <!-- Duplicate for seamless loop -->
+            <span>CHARLOTTE TILBURY</span>
+            <span>✦</span>
+            <span>DIOR BACKSTAGE</span>
+            <span>✦</span>
+            <span>PAT MCGRATH LABS</span>
+            <span>✦</span>
+            <span>TOM FORD BEAUTY</span>
+            <span>✦</span>
+            <span>NARS COSMETICS</span>
+            <span>✦</span>
+            <span>HUDA BEAUTY</span>
+            <span>✦</span>
+            <span>LAURA MERCIER</span>
+            <span>✦</span>
+            <span>MAC PRO</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- SECTION: WHAT OUR CLIENTS SAY (REAL CLIENT FEEDBACK)                      -->
+  <!-- ========================================================================= -->
+  <section id="testimonials" class="py-24 md:py-36 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-gold uppercase mb-3">
+        <span class="w-4 h-[1px] bg-gold"></span>
+        <span>04 // REAL CLIENT REVIEWS</span>
+        <span class="w-4 h-[1px] bg-gold"></span>
+      </div>
+      <h2 class="text-3xl sm:text-5xl font-serif font-light text-editorial-body">
+        Loved by Our Brides <br />
+        <span class="italic gold-gradient-text font-normal">& Real Clients</span>
+      </h2>
+      <p class="mt-4 text-sm text-editorial-muted font-light">
+        Genuine words of love and appreciation from real brides and families styled by MUA Maitree Das.
+      </p>
+    </div>
+
+    <!-- 3-Column Editorial Quote Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- Testimonial 1 -->
+      <div class="glass-card rounded-3xl p-8 border border-gold/15 flex flex-col justify-between glass-card-hover relative shadow-gold-subtle">
+        <div class="text-gold text-4xl font-serif leading-none mb-4">“</div>
+        <p class="text-sm md:text-base text-editorial-body font-light italic leading-relaxed">
+          Maitree di is incredible! The Chandan art on my forehead was so fine and symmetrical, and everyone at the wedding kept praising my makeup. It stayed flawless throughout the heat and tears during the Vidaai. She is so polite, patient, and made me feel so special!
+        </p>
+        <div class="mt-8 pt-6 border-t border-white/5 flex items-center gap-4">
+          <img 
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" 
+            alt="Bride Poulomi Banerjee" 
+            class="w-12 h-12 rounded-full object-cover border border-gold/40"
+          />
+          <div>
+            <div class="font-serif text-lg text-editorial-body font-medium">Poulomi Banerjee</div>
+            <div class="text-[10px] font-mono text-gold tracking-wider uppercase">Bengali Bride</div>
+            <div class="text-[10px] text-editorial-muted">Ritual: Bengali Biye & Reception</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="glass-card rounded-3xl p-8 border border-gold/15 flex flex-col justify-between glass-card-hover relative shadow-gold-subtle">
+        <div class="text-gold text-4xl font-serif leading-none mb-4">“</div>
+        <p class="text-sm md:text-base text-editorial-body font-light italic leading-relaxed">
+          I was worried my makeup might look cakey, but Maitree di made it look like my own skin glowing. The eye makeup was so neat, and my photos turned out pure magic. She reached the venue right on time and made my wedding morning completely stress-free!
+        </p>
+        <div class="mt-8 pt-6 border-t border-white/5 flex items-center gap-4">
+          <img 
+            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200&auto=format&fit=crop" 
+            alt="Bride Ritu Sengupta" 
+            class="w-12 h-12 rounded-full object-cover border border-gold/40"
+          />
+          <div>
+            <div class="font-serif text-lg text-editorial-body font-medium">Ritu Sengupta</div>
+            <div class="text-[10px] font-mono text-gold tracking-wider uppercase">Bridal Client, Howrah</div>
+            <div class="text-[10px] text-editorial-muted">Occasion: Wedding Day HD Makeover</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="glass-card rounded-3xl p-8 border border-gold/15 flex flex-col justify-between glass-card-hover relative shadow-gold-subtle">
+        <div class="text-gold text-4xl font-serif leading-none mb-4">“</div>
+        <p class="text-sm md:text-base text-editorial-body font-light italic leading-relaxed">
+          Booking Maitree's Makeover was the best decision for my engagement. The hair styling, dupatta drape, and dewy finish lasted over 8 hours without a single smudge. Highly recommend her to every bride looking for perfection!
+        </p>
+        <div class="mt-8 pt-6 border-t border-white/5 flex items-center gap-4">
+          <img 
+            src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=200&auto=format&fit=crop" 
+            alt="Bride Debolina Dey" 
+            class="w-12 h-12 rounded-full object-cover border border-gold/40"
+          />
+          <div>
+            <div class="font-serif text-lg text-editorial-body font-medium">Debolina Dey</div>
+            <div class="text-[10px] font-mono text-gold tracking-wider uppercase">Engagement Bride</div>
+            <div class="text-[10px] text-editorial-muted">Occasion: Ring Ceremony & Sangeet</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- SECTION: STUDIO & SALON EXPERIENCE (LOCATION & CONTACT HUB)               -->
+  <!-- ========================================================================= -->
+  <section id="studio" class="py-24 md:py-36 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-14 md:mb-20">
+      <div class="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-gold uppercase mb-3">
+        <span class="w-4 h-[1px] bg-gold"></span>
+        <span>05 // THE ATELIER & SALON EXPERIENCE</span>
+        <span class="w-4 h-[1px] bg-gold"></span>
+      </div>
+      <h2 class="text-3xl sm:text-5xl font-serif font-light text-editorial-body">
+        Studio & Salon Experience. <br />
+        <span class="italic gold-gradient-text font-normal">Private Vanity Suite & Luxury Atelier.</span>
+      </h2>
+      <p class="mt-4 text-sm md:text-base text-editorial-muted font-light leading-relaxed">
+        Step into our serene, private bridal vanity lounges. Designed with custom 5600K CRI daylight lighting, bespoke client hospitality, and private consultation suites for your pre-wedding trials and masterclasses.
+      </p>
+    </div>
+
+    <!-- 2-Column Split Feature Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+      
+      <!-- Left Column: Visual Showcase & Interactive Location Maps (Span 6) -->
+      <div class="lg:col-span-6 flex flex-col justify-between space-y-6">
+        
+        <!-- Live Status Pill & Bridal Suite Image Card -->
+        <div class="relative rounded-3xl overflow-hidden glass-card border border-gold/30 shadow-gold-subtle group">
+          <!-- Ambient Glowing Status Indicator -->
+          <div class="absolute top-4 left-4 z-20">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/50 backdrop-blur-md text-[10px] sm:text-xs font-mono text-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.3)]">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="font-semibold tracking-wider uppercase">ATELIER OPEN FOR VISITS & BRIDAL TRIALS</span>
+            </div>
+          </div>
+
+          <div class="relative aspect-[16/10] overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1974&auto=format&fit=crop" 
+              alt="Maitree Private Bridal Vanity Suite Lounge" 
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-95"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent"></div>
+            
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono text-gold-champagne">
+              <span class="flex items-center gap-1.5 bg-obsidian/80 backdrop-blur-md px-3 py-1 rounded-full border border-gold/30">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
+                <span>Private VIP Bridal Suite</span>
+              </span>
+              <span class="hidden sm:inline-block bg-obsidian/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 text-editorial-muted">
+                5600K True-Color CRI Mirrors
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Atelier Locations Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          
+          <!-- Mumbai Atelier -->
+          <div class="glass-card rounded-2xl p-5 border border-gold/20 hover:border-gold/50 transition-all flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono text-gold uppercase mb-2">
+                <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold"></i> GANGARAMPUR FLAGSHIP</span>
+                <span class="text-[10px] text-editorial-muted">STUDIO & SALON</span>
+              </div>
+              <p class="text-xs text-editorial-body font-light leading-relaxed">
+                402, Horizon Atrium, Turner Road, Gangarampur Studio, MH 400050.
+              </p>
+              <div class="text-[11px] font-mono text-gold-champagne/80 mt-1">
+                Available for In-Studio Visits & On-Location Destination Travel
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between">
+              <a href="https://maps.google.com/?q=Gangarampur+Dakshin+Dinajpur+West+Bengal" target="_blank" class="text-[11px] font-mono text-gold flex items-center gap-1 hover:underline">
+                <span>View on Map</span>
+                <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+              </a>
+              <span class="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Valet Available
+              </span>
+            </div>
+          </div>
+
+          <!-- On-Location & Destination Bridal Service -->
+          <div class="glass-card rounded-2xl p-5 border border-gold/20 hover:border-gold/50 transition-all flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono text-gold uppercase mb-2">
+                <span class="flex items-center gap-1.5"><i data-lucide="plane" class="w-3.5 h-3.5 text-gold"></i> ON-LOCATION BRIDAL</span>
+                <span class="text-[10px] text-emerald-400">TRAVEL AVAILABLE</span>
+              </div>
+              <p class="text-xs text-editorial-body font-light leading-relaxed">
+                Available for on-venue bridal services across West Bengal & destination weddings.
+              </p>
+              <div class="text-[11px] font-mono text-gold-champagne/80 mt-1">
+                Direct artist travel with full vanity kit & lighting
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between">
+              <a href="#inquiry" class="text-[11px] font-mono text-gold flex items-center gap-1 hover:underline">
+                <span>Inquire Travel Dates</span>
+                <i data-lucide="arrow-down-right" class="w-3 h-3"></i>
+              </a>
+              <span class="text-[10px] font-mono text-gold flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Full Vanity Travel
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Right Column: Visiting Schedule, Direct Navigation & Amenities (Span 6) -->
+      <div class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-8 md:p-10 border border-gold/25 flex flex-col justify-between shadow-2xl relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 w-72 h-72 bg-gold/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div>
+          <!-- Subtitle Tag -->
+          <div class="flex items-center justify-between border-b border-gold/15 pb-4 mb-6">
+            <span class="text-xs font-mono tracking-widest text-gold uppercase flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-gold"></i>
+              <span>VISITING SCHEDULE & APPOINTMENTS</span>
+            </span>
+            <span class="text-xs font-mono text-gold-champagne uppercase">TUE – SUN</span>
+          </div>
+
+          <h3 class="text-2xl sm:text-3xl font-serif font-light text-editorial-body mb-4">
+            Plan Your Personal Atelier Visit
+          </h3>
+
+          <p class="text-xs sm:text-sm text-editorial-muted font-light leading-relaxed mb-6">
+            To provide an unhurried, private experience for every bride-to-be, bridal makeup consultations and pre-wedding makeup trials are held exclusively in private suites by prior reservation.
+          </p>
+
+          <!-- Structured Timetable Box -->
+          <div class="space-y-3 bg-obsidian-surface/80 p-4 sm:p-5 rounded-2xl border border-gold/15 mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs font-mono pb-2.5 border-b border-white/5">
+              <span class="text-gold flex items-center gap-2">
+                <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Bridal Consultations & Trials:
+              </span>
+              <span class="text-editorial-body font-semibold">By Prior Appointment Only</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs font-mono pb-2.5 border-b border-white/5">
+              <span class="text-gold flex items-center gap-2">
+                <i data-lucide="door-open" class="w-3.5 h-3.5"></i> Salon Walk-ins & Academy Inquiries:
+              </span>
+              <span class="text-editorial-body font-semibold">Tue – Sun: 10:30 AM – 7:30 PM</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs font-mono">
+              <span class="text-editorial-muted flex items-center gap-2">
+                <i data-lucide="moon" class="w-3.5 h-3.5 text-gold/60"></i> Monday Studio Routine:
+              </span>
+              <span class="text-editorial-muted">Closed for Deep Sterilization & Private Masterclasses</span>
+            </div>
+          </div>
+
+          <!-- Direct Navigation & Contact CTA Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+            <a 
+              href="https://maps.google.com/?q=Gangarampur+Dakshin+Dinajpur+West+Bengal" 
+              target="_blank"
+              class="py-3 px-4 rounded-xl glass-card hover:bg-gold/10 border border-gold/30 text-editorial-body hover:text-gold text-xs font-mono uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
+            >
+              <i data-lucide="map" class="w-4 h-4 text-gold"></i>
+              <span>Open in Google Maps</span>
+            </a>
+
+            <a 
+              href="tel:+918670083973" 
+              class="py-3 px-4 rounded-xl glass-card hover:bg-gold/10 border border-gold/30 text-editorial-body hover:text-gold text-xs font-mono uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
+            >
+              <i data-lucide="phone-call" class="w-4 h-4 text-gold"></i>
+              <span>Call Atelier Desk</span>
+            </a>
+
+            <a 
+              href="https://wa.me/918670083973?text=Hello%20Maitree%20Artistry,%20I%20would%20like%20to%20book%20an%20in-person%20Bridal%20Consultation%20at%20your%20Salon/Studio." 
+              target="_blank"
+              class="sm:col-span-2 py-3.5 px-6 rounded-xl bg-gradient-to-r from-gold via-gold-champagne to-gold text-obsidian font-mono text-xs uppercase font-bold tracking-wider shadow-gold-glow hover:shadow-[0_0_25px_rgba(212,175,55,0.6)] hover:scale-[1.01] transition-all flex items-center justify-center gap-2"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4 text-obsidian"></i>
+              <span>Book Salon Consultation on WhatsApp ✦</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Client Amenities Badge Strip -->
+        <div class="pt-5 border-t border-white/10">
+          <div class="text-[10px] font-mono tracking-widest text-gold uppercase mb-3">EXCLUSIVE ATELIER AMENITIES</div>
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 text-[11px] font-mono text-editorial-muted">
+            <span class="px-3 py-1.5 rounded-lg bg-obsidian-surface border border-white/5 flex items-center gap-1.5 text-editorial-body">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i> Private Bridal Suite
+            </span>
+            <span class="px-3 py-1.5 rounded-lg bg-obsidian-surface border border-white/5 flex items-center gap-1.5 text-editorial-body">
+              <i data-lucide="wifi" class="w-3.5 h-3.5 text-gold"></i> High-Speed Wi-Fi
+            </span>
+            <span class="px-3 py-1.5 rounded-lg bg-obsidian-surface border border-white/5 flex items-center gap-1.5 text-editorial-body">
+              <i data-lucide="car" class="w-3.5 h-3.5 text-gold"></i> Valet / Reserved Parking
+            </span>
+            <span class="px-3 py-1.5 rounded-lg bg-obsidian-surface border border-white/5 flex items-center gap-1.5 text-editorial-body">
+              <i data-lucide="wind" class="w-3.5 h-3.5 text-gold"></i> Fully Climate Controlled
+            </span>
+            <span class="px-3 py-1.5 rounded-lg bg-obsidian-surface border border-white/5 flex items-center gap-1.5 text-editorial-body">
+              <i data-lucide="coffee" class="w-3.5 h-3.5 text-gold"></i> Artisan Teas & Coffee Bar
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- In-Studio Salon Services (Categorized Service Grid) -->
+    <div class="mt-16 md:mt-24 pt-12 border-t border-gold/20">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-gold uppercase mb-2">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
+            <span>IN-STUDIO SALON MENU & RITUALS</span>
+          </div>
+          <h3 class="text-2xl sm:text-4xl font-serif font-light text-editorial-body">
+            Categorized Salon Services & <br />
+            <span class="italic gold-gradient-text font-normal">Pre-Bridal Luxury Treatments</span>
+          </h3>
+        </div>
+        <p class="max-w-md text-xs sm:text-sm text-editorial-muted font-light leading-relaxed">
+          From medical-grade pre-wedding facials and hair nanoplastia to Swarovski crystal nail extensions and cocktail makeovers—experience full-spectrum bridal pampering.
+        </p>
+      </div>
+
+      <!-- 4-Category Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+        
+        <!-- Category 1: Bridal Pre-Care & Rituals -->
+        <div class="studio-service-card glass-card rounded-3xl p-7 sm:p-8 border border-gold/20 hover:border-gold/50 transition-all duration-300 relative group flex flex-col justify-between shadow-gold-subtle">
+          <div>
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+              <div class="flex items-center gap-2 text-xs font-mono text-gold uppercase tracking-wider">
+                <div class="w-7 h-7 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center text-gold">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </div>
+                <span>BRIDAL PRE-CARE & RITUALS</span>
+              </div>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-gold/10 text-gold border border-gold/30">SKIN THERAPY</span>
+            </div>
+
+            <div class="space-y-6">
+              <!-- Service 1 -->
+              <div class="group/item">
+                <div class="flex items-start justify-between gap-4">
+                  <h4 class="text-lg font-serif text-editorial-body group-hover/item:text-gold transition-colors font-medium">
+                    Hydra-Facial & 24K Gold Skin Infusion
+                  </h4>
+                  <span class="text-xs font-mono text-gold-champagne shrink-0">90 Mins</span>
+                </div>
+                <p class="text-xs text-editorial-muted font-light leading-relaxed mt-1.5">
+                  Deep pore vortex cleansing, gentle peptide lymphatic drainage, and 24K gold foil infusion to repair your moisture barrier for a luminous, smooth bridal canvas.
+                </p>
+              </div>
+
+              <!-- Service 2 -->
+              <div class="group/item pt-4 border-t border-white/5">
+                <div class="flex items-start justify-between gap-4">
+                  <h4 class="text-lg font-serif text-editorial-body group-hover/item:text-gold transition-colors font-medium">
+                    Full-Body Polish & Glow Therapy
+                  </h4>
+                  <span class="text-xs font-mono text-gold-champagne shrink-0">120 Mins</span>
+                </div>
+                <p class="text-xs text-editorial-muted font-light leading-relaxed mt-1.5">
+                  Exfoliation with organic Kashmiri saffron, dead sea mineral salts, and crushed Damask rose botanical oils to leave the skin baby-soft and glowing.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+            <span class="text-[11px] font-mono text-editorial-muted">Recommended: 2–4 Weeks Pre-Wedding</span>
+            <a href="https://wa.me/918670083973?text=Hello%20Maitree%20Artistry,%20I%20would%20like%20to%20book%20the%20Bridal%20Pre-Care%20Rituals%20(Hydra-Facial%20/%20Body%20Polish)." target="_blank" class="text-xs font-mono text-gold hover:underline flex items-center gap-1">
+              <span>Book Ritual</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Category 2: Hair Couture & Styling -->
+        <div class="studio-service-card glass-card rounded-3xl p-7 sm:p-8 border border-gold/20 hover:border-gold/50 transition-all duration-300 relative group flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+              <div class="flex items-center gap-2 text-xs font-mono text-gold uppercase tracking-wider">
+                <div class="w-7 h-7 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center text-gold">
+                  <i data-lucide="crown" class="w-4 h-4"></i>
+                </div>
+                <span>HAIR COUTURE & STYLING</span>
+              </div>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-gold/10 text-gold border border-gold/30">HAIR ATELIER</span>
+            </div>
+
+            <div class="space-y-6">
+              <!-- Service 1 -->
+              <div class="group/item">
+                <div class="flex items-start justify-between gap-4">
+                  <h4 class="text-lg font-serif text-editorial-body group-hover/item:text-gold transition-colors font-medium">
+                    Couture Bridal Bun & Floral Draping
+                  </h4>
+                  <span class="text-xs font-mono text-gold-champagne shrink-0">Custom</span>
+                </div>
+                <p class="text-xs text-editorial-muted font-light leading-relaxed mt-1.5">
+                  Structural heritage buns, dupatta setting with weight-bearing pins, fresh exotic floral pinning (gajra / baby's breath), and natural volume hair extensions.
+                </p>
+              </div>
+
+              <!-- Service 2 -->
+              <div class="group/item pt-4 border-t border-white/5">
+                <div class="flex items-start justify-between gap-4">
+                  <h4 class="text-lg font-serif text-editorial-body group-hover/item:text-gold transition-colors font-medium">
+                    Nanoplastia & Deep Keratin Glass Hair Treatment
+                  </h4>
+                  <span class="text-xs font-mono text-gold-champagne shrink-0">Anti-Frizz</span>
+                </div>
+                <p class="text-xs text-editorial-muted font-light leading-relaxed mt-1.5">
+                  Formaldehyde-free organic nanoplastia infusion that creates an impermeable humidity shield, giving hair a high-gloss, mirror-like glass reflection.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+            <span class="text-[11px] font-mono text-editorial-muted">Formaldehyde-Free & Color-Safe</span>
+            <a href="https://wa.me/918670083973?text=Hello%20Maitree%20Artistry,%20I%20would%20like%20to%20book%20Hair%20Couture%20(Bridal%20Bun%20/%20Nanoplastia%20Treatment)." target="_blank" class="text-xs font-mono text-gold hover:underline flex items-center gap-1">
+              <span>Book Hair Care</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Category 3: Nail Atelier & Micro-Art -->
+        <div class="studio-service-card glass-card rounded-3xl p-7 sm:p-8 border border-gold/20 hover:border-gold/50 transition-all duration-300 relative group flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+              <div class="flex items-center gap-2 text-xs font-mono text-gold uppercase tracking-wider">
+                <div class="w-7 h-7 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center text-gold">
+                  <i data-lucide="gem" class="w-4 h-4"></i>
+                </div>
+                <span>NAIL ATELIER & MICRO-ART</span>
+              </div>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-gold/10 text-gold border border-gold/30">NAILS & ALTA</span>
+            </div>
+
+            <div class="space-y-6">
+              <!-- Service 1 -->
+              <div class="group/item">
+                <div class="flex items-start justify-between gap-4">
+                  <h4 class="text-lg font-serif text-editorial-body group-hover/item:text-gold transition-colors font-medium">
+                    Luxury Bridal Gel & Acrylic Extensions
+                  </h4>
+                  <span class="text-xs font-mono text-gold-champagne shrink-0">Bespoke</span>
+                </div>
+                <p class="text-xs text-editorial-muted font-light leading-relaxed mt-1.5">
+                  Custom length and sculpting, champagne chrome glaze, baby boomer French ombré, and hand-encrusted genuine Swarovski crystal accents.
+                </p>
+              </div>
+
+              <!-- Service 2 -->
+              <div class="group/item pt-4 border-t border-white/5">
+                <div class="flex items-start justify-between gap-4">
+                  <h4 class="text-lg font-serif text-editorial-body group-hover/item:text-gold transition-colors font-medium">
+                    Heritage Alta & Henna Calligraphy
+                  </h4>
+                  <span class="text-xs font-mono text-gold-champagne shrink-0">Ritual Art</span>
+                </div>
+                <p class="text-xs text-editorial-muted font-light leading-relaxed mt-1.5">
+                  Pure botanical non-staining crimson alta painting for Bengali & traditional brides, paired with delicate bridal henna motifs on fingers and palms.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+            <span class="text-[11px] font-mono text-editorial-muted">Lasts 4–6 Weeks Without Chipping</span>
+            <a href="https://wa.me/918670083973?text=Hello%20Maitree%20Artistry,%20I%20would%20like%20to%20book%20the%20Bridal%20Nail%20Atelier%20/%20Alta%20Service." target="_blank" class="text-xs font-mono text-gold hover:underline flex items-center gap-1">
+              <span>Book Nails</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Category 4: Express Occasion Glam -->
+        <div class="studio-service-card glass-card rounded-3xl p-7 sm:p-8 border border-gold/20 hover:border-gold/50 transition-all duration-300 relative group flex flex-col justify-between shadow-gold-subtle">
+          <div>
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+              <div class="flex items-center gap-2 text-xs font-mono text-gold uppercase tracking-wider">
+                <div class="w-7 h-7 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center text-gold">
+                  <i data-lucide="sparkle" class="w-4 h-4"></i>
+                </div>
+                <span>EXPRESS OCCASION GLAM</span>
+              </div>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-gold/10 text-gold border border-gold/30">PARTY MAKEOVER</span>
+            </div>
+
+            <div class="space-y-6">
+              <!-- Service 1 -->
+              <div class="group/item">
+                <div class="flex items-start justify-between gap-4">
+                  <h4 class="text-lg font-serif text-editorial-body group-hover/item:text-gold transition-colors font-medium">
+                    Party & Cocktail HD Makeover
+                  </h4>
+                  <span class="text-xs font-mono text-gold-champagne shrink-0">60 Mins</span>
+                </div>
+                <p class="text-xs text-editorial-muted font-light leading-relaxed mt-1.5">
+                  Ultra-lightweight luminous base, soft glam eyes (smokey or glitter cut-crease), contoured bone structure, and premium faux-mink lash application.
+                </p>
+              </div>
+
+              <!-- Service 2 -->
+              <div class="group/item pt-4 border-t border-white/5">
+                <div class="flex items-start justify-between gap-4">
+                  <h4 class="text-lg font-serif text-editorial-body group-hover/item:text-gold transition-colors font-medium">
+                    Bridesmaid & Sister-of-the-Bride Styling
+                  </h4>
+                  <span class="text-xs font-mono text-gold-champagne shrink-0">Group Slots</span>
+                </div>
+                <p class="text-xs text-editorial-muted font-light leading-relaxed mt-1.5">
+                  Coordinated editorial hair and makeup packages for the bridal entourage, styled synchronously with luxury vanity speed and perfection.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+            <span class="text-[11px] font-mono text-editorial-muted">In-Studio or On-Location</span>
+            <a href="https://wa.me/918670083973?text=Hello%20Maitree%20Artistry,%20I%20would%20like%20to%20book%20an%20Occasion%20/%20Party%20Makeover." target="_blank" class="text-xs font-mono text-gold hover:underline flex items-center gap-1">
+              <span>Book Party Glam</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- SECTION 8: VIP CONVERSION & IN-PAGE INQUIRY FORM                          -->
+  <!-- ========================================================================= -->
+  <section id="inquiry" class="py-20 md:py-32 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto relative z-10">
+    
+    <!-- VIP Conversion Card with Direct Interactive Form -->
+    <div class="relative rounded-3xl bg-gradient-to-b from-obsidian-card via-obsidian-surface to-obsidian-card border-2 border-gold/40 p-6 sm:p-10 md:p-14 overflow-hidden shadow-gold-glow">
+      
+      <div class="absolute inset-0 bg-noise opacity-20 pointer-events-none"></div>
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-gold/15 rounded-full blur-[110px] pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center text-center">
+        
+        <!-- Luxury Crest Icon -->
+        <div class="w-14 h-14 rounded-full border border-gold flex items-center justify-center bg-gold/10 text-gold mb-6 shadow-gold-subtle">
+          <i data-lucide="crown" class="w-7 h-7"></i>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-gold/30 bg-obsidian/80 text-[10px] md:text-xs font-mono uppercase tracking-widest text-gold mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold animate-ping"></span>
+          <span>LIMITED DATES // ONE BRIDE PER DAY</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-5xl md:text-6xl font-serif font-light text-editorial-body leading-tight">
+          Let's Plan Your <br />
+          <span class="italic gold-gradient-text font-normal">Bridal Look</span>
+        </h2>
+
+        <p class="mt-4 text-xs md:text-sm text-editorial-muted font-light max-w-xl leading-relaxed">
+          We book only one bride per date to give you our complete, undivided attention. Fill in your wedding details below to receive instant pricing and availability on WhatsApp.
+        </p>
+
+        <!-- Dedicated In-Page Inquiry Form -->
+        <form id="inpage-inquiry-form" onsubmit="handleInpageInquirySubmit(event)" class="w-full mt-10 text-left space-y-5 bg-obsidian-card/90 p-6 sm:p-8 rounded-2xl border border-gold/25 backdrop-blur-xl shadow-2xl">
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Full Name -->
+            <div>
+              <label for="inquiry-name" class="block text-[11px] font-mono uppercase tracking-wider text-gold-champagne mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="user" class="w-3.5 h-3.5 text-gold"></i>
+                <span>Your Full Name *</span>
+              </label>
+              <input 
+                type="text" 
+                id="inquiry-name" 
+                required 
+                placeholder="e.g. Radhika Sharma" 
+                class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-3 text-xs text-editorial-body placeholder:text-editorial-muted/50 focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors"
+              />
+            </div>
+
+            <!-- WhatsApp Number -->
+            <div>
+              <label for="inquiry-phone" class="block text-[11px] font-mono uppercase tracking-wider text-gold-champagne mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-gold"></i>
+                <span>WhatsApp Contact No. *</span>
+              </label>
+              <input 
+                type="tel" 
+                id="inquiry-phone" 
+                required 
+                placeholder="e.g. +91 86700 83973" 
+                class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-3 text-xs text-editorial-body placeholder:text-editorial-muted/50 focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Event / Wedding Date -->
+            <div>
+              <label for="inquiry-date" class="block text-[11px] font-mono uppercase tracking-wider text-gold-champagne mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold"></i>
+                <span>Wedding / Event Date *</span>
+              </label>
+              <input 
+                type="date" 
+                id="inquiry-date" 
+                required 
+                class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-3 text-xs text-editorial-body focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors [color-scheme:dark]"
+              />
+            </div>
+
+            <!-- City / Venue -->
+            <div>
+              <label for="inquiry-location" class="block text-[11px] font-mono uppercase tracking-wider text-gold-champagne mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold"></i>
+                <span>City & Wedding Venue *</span>
+              </label>
+              <input 
+                type="text" 
+                id="inquiry-location" 
+                required 
+                placeholder="e.g. Udaipur / Jaipur / Siliguri / Destination" 
+                class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-3 text-xs text-editorial-body placeholder:text-editorial-muted/50 focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Makeup Service Dropdown -->
+            <div>
+              <label for="inquiry-makeup-type" class="block text-[11px] font-mono uppercase tracking-wider text-gold-champagne mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
+                <span>Select Makeup Service *</span>
+              </label>
+              <div class="relative">
+                <select 
+                  id="inquiry-makeup-type" 
+                  required 
+                  class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-3 text-xs text-editorial-body focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors appearance-none cursor-pointer pr-10"
+                >
+                  <optgroup label="👑 Bridal Makeup Artistry">
+                    <option value="👑 Signature Wedding Day Bridal Makeup" selected>👑 Signature Wedding Day Bridal Makeup</option>
+                    <option value="✨ Complete 3-Day Bridal Package (Mehendi, Sangeet, Wedding)">✨ Complete 3-Day Bridal Package (Mehendi + Sangeet + Wedding)</option>
+                    <option value="🪞 Traditional Bengali Biye Makeup (with Chandan Art)">🪞 Traditional Bengali Biye Makeup (with Chandan Art)</option>
+                    <option value="💃 Sangeet & Cocktail Party Makeup">💃 Sangeet & Cocktail Party Makeup</option>
+                    <option value="🌿 Mehendi & Haldi Soft Glam">🌿 Mehendi & Haldi Soft Glam</option>
+                    <option value="💎 Reception & Red Carpet Glamour">💎 Reception & Red Carpet Glamour</option>
+                    <option value="💍 Engagement & Sagan Ceremony Makeup">💍 Engagement & Sagan Ceremony Makeup</option>
+                    <option value="✈️ Destination Wedding (Bride & Family Package)">✈️ Destination Wedding (Bride & Family Package)</option>
+                  </optgroup>
+                  <optgroup label="🧖 In-Studio Salon & Pre-Care Treatments">
+                    <option value="🧖 Hydra-Facial & 24K Gold Skin Infusion">🧖 Hydra-Facial & 24K Gold Skin Infusion</option>
+                    <option value="💆 Full-Body Polish & Glow Therapy">💆 Full-Body Polish & Glow Therapy</option>
+                    <option value="💇 Couture Bridal Bun & Floral Draping">💇 Couture Bridal Bun & Floral Draping</option>
+                    <option value="✨ Nanoplastia & Deep Keratin Glass Hair Treatment">✨ Nanoplastia & Deep Keratin Glass Hair Treatment</option>
+                    <option value="💅 Luxury Bridal Gel & Acrylic Nail Extensions">💅 Luxury Bridal Gel & Acrylic Nail Extensions</option>
+                    <option value="🌸 Heritage Alta & Henna Calligraphy">🌸 Heritage Alta & Henna Calligraphy</option>
+                    <option value="💄 Express Party & Cocktail HD Makeover">💄 Express Party & Cocktail HD Makeover</option>
+                  </optgroup>
+                  <optgroup label="🎓 Professional Academy & Masterclasses">
+                    <option value="🎓 4-Week Professional Bridal Course (Academy)">🎓 4-Week Professional Bridal Course (Academy)</option>
+                    <option value="👁️ 7-Day Eye Makeup Masterclass">👁️ 7-Day Eye Makeup Masterclass</option>
+                    <option value="💄 2-Day Self Makeup & Grooming Workshop">💄 2-Day Self Makeup & Grooming Workshop</option>
+                  </optgroup>
+                </select>
+                <div class="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-gold">
+                  <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Event Timing Slot Dropdown -->
+            <div>
+              <label for="inquiry-slot" class="block text-[11px] font-mono uppercase tracking-wider text-gold-champagne mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-gold"></i>
+                <span>Event Timing Slot</span>
+              </label>
+              <div class="relative">
+                <select 
+                  id="inquiry-slot" 
+                  class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-3 text-xs text-editorial-body focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors appearance-none cursor-pointer pr-10"
+                >
+                  <option value="Sunset / Evening Golden Hour (4 PM - 9 PM)" selected>Sunset / Evening Golden Hour (4 PM - 9 PM)</option>
+                  <option value="Morning / Dawn Muhurtham (6 AM - 12 PM)">Morning / Dawn Muhurtham (6 AM - 12 PM)</option>
+                  <option value="Midnight Royal Pheras (10 PM - 3 AM)">Midnight Royal Pheras (10 PM - 3 AM)</option>
+                  <option value="Full Day (Multiple Functions)">Full Day (Multiple Functions)</option>
+                  <option value="Flexible / Pending Pandit Consultation">Flexible / Pending Pandit Consultation</option>
+                </select>
+                <div class="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-gold">
+                  <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notes / Outfit Details -->
+          <div>
+            <label for="inquiry-notes" class="block text-[11px] font-mono uppercase tracking-wider text-gold-champagne mb-1.5 flex items-center gap-1.5">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-gold"></i>
+              <span>Outfit Details & Special Requests (Optional)</span>
+            </label>
+            <textarea 
+              id="inquiry-notes" 
+              rows="2" 
+              placeholder="e.g. Red Sabyasachi lehenga with Polki jewellery, sensitive skin prep requested..."
+              class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body placeholder:text-editorial-muted/50 focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Direct WhatsApp Submission CTA Button -->
+          <div class="pt-2">
+            <button 
+              type="submit" 
+              class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-gold via-gold-champagne to-gold text-obsidian font-mono text-xs uppercase font-bold tracking-luxury shadow-gold-glow hover:shadow-[0_0_35px_rgba(212,175,55,0.7)] hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-3 cursor-pointer group"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4 text-obsidian group-hover:scale-110 transition-transform"></i>
+              <span>Check Availability on WhatsApp ✦</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-obsidian group-hover:translate-x-1 transition-transform"></i>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-editorial-muted pt-2 border-t border-white/5">
+            <div class="flex items-center gap-1.5 text-gold-champagne">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-gold"></i>
+              <span>Direct WhatsApp concierge • No spam guaranteed</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="clock-3" class="w-3.5 h-3.5 text-gold"></i>
+              <span>Quick response within 2 hours</span>
+            </div>
+          </div>
+
+        </form>
+
+        <!-- Secondary Fast Links -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-editorial-muted">
+          <span>Quick Connect:</span>
+          <a href="https://wa.me/918670083973?text=Hello%20Maitree%20Artistry,%20I%20would%20like%20to%20inquire%20about%20Bridal%20Booking%20dates." target="_blank" class="text-gold hover:underline flex items-center gap-1">
+            <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+            <span>Chat on WhatsApp</span>
+          </a>
+          <span class="text-white/20">•</span>
+          <a href="https://wa.me/918670083973?text=Hello%20Maitree%20Academy,%20I%20am%20interested%20in%20your%20upcoming%20Makeup%20Courses." target="_blank" class="text-gold hover:underline flex items-center gap-1">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+            <span>Academy Admissions Desk</span>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- Minimalist Luxury Footer -->
+  <footer class="border-t border-gold/15 py-12 md:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+      
+      <!-- Col 1: Brand & Atelier Locations -->
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-7 h-7 rounded-full border border-gold/40 flex items-center justify-center bg-obsidian text-gold font-serif font-bold text-sm">M</div>
+          <span class="font-serif text-lg tracking-wider text-editorial-body font-semibold">MAITREE'S MAKEOVER</span>
+        </div>
+        <p class="mt-4 text-xs text-editorial-muted max-w-sm leading-relaxed font-light">
+          Authentic, radiant bridal makeovers, signature hand-painted Chandan art, and professional artistry by MUA Maitree Das. Available for in-studio appointments and destination weddings.
+        </p>
+        <div class="mt-6 flex flex-col gap-1.5 text-xs font-mono text-gold-champagne">
+          <div>📍 Studio Location: Gangarampur, West Bengal</div>
+          <div>✈️ Bridal Bookings: Available for destination travel across India</div>
+          <div>📞 Direct WhatsApp: +91 86700 83973</div>
+        </div>
+      </div>
+
+      <!-- Col 2: Navigation Links -->
+      <div>
+        <div class="text-xs font-mono text-gold uppercase tracking-widest mb-4">EXPLORE</div>
+        <ul class="space-y-2.5 text-xs text-editorial-muted font-light">
+          <li><a href="#philosophy" class="hover:text-gold transition-colors">Our Bridal Promise</a></li>
+          <li><a href="#distinction" class="hover:text-gold transition-colors">Why Choose Us</a></li>
+          <li><a href="#reallooks" class="hover:text-gold transition-colors">Real Brides & Looks</a></li>
+          <li><a href="#reels" class="hover:text-gold transition-colors">Reels & Looks in Motion</a></li>
+          <li><a href="#transformation" class="hover:text-gold transition-colors">Before & After Results</a></li>
+          <li><a href="#lookbook" class="hover:text-gold transition-colors">Signature Lookbook</a></li>
+          <li><a href="#testimonials" class="hover:text-gold transition-colors">Client Reviews</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Real Social Links -->
+      <div>
+        <div class="text-xs font-mono text-gold uppercase tracking-widest mb-4">SOCIAL & PORTFOLIO</div>
+        <ul class="space-y-2.5 text-xs text-editorial-muted font-light">
+          <li><a href="https://instagram.com/maitrees_makeover" target="_blank" class="hover:text-gold transition-colors flex items-center gap-2"><i data-lucide="instagram" class="w-3.5 h-3.5 text-gold"></i> Instagram (@maitrees_makeover)</a></li>
+          <li><a href="https://www.facebook.com/mua.maitree.das" target="_blank" class="hover:text-gold transition-colors flex items-center gap-2"><i data-lucide="facebook" class="w-3.5 h-3.5 text-gold"></i> Facebook (MUA Maitree Das)</a></li>
+          <li><a href="https://wa.me/918670083973?text=Hello%20Maitree%20Artistry,%20I%20would%20like%20to%20inquire%20about%20Bridal%20Booking%20dates." target="_blank" class="hover:text-gold transition-colors flex items-center gap-2"><i data-lucide="message-circle" class="w-3.5 h-3.5 text-gold"></i> WhatsApp Concierge</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Copyright Sub-strip -->
+    <div class="mt-12 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] font-mono text-editorial-muted/70">
+      <div>
+        © 2026 MAITREE'S MAKEOVER • MUA MAITREE DAS. ALL RIGHTS RESERVED.
+      </div>
+      <div class="flex gap-6">
+        <span>WEST BENGAL & DESTINATION WEDDINGS</span>
+        <span>TERMS & PRIVACY</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: INTERACTIVE BOOKING / DATE CHECK DRAWER                            -->
+  <!-- ========================================================================= -->
+  <div id="booking-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="relative w-full max-w-lg glass-card rounded-3xl p-6 sm:p-8 border border-gold/40 shadow-2xl scale-95 transition-transform duration-300" id="booking-modal-card">
+      <button onclick="closeBookingModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-editorial-muted hover:text-gold hover:border-gold transition-colors" aria-label="Close Modal">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="text-xs font-mono uppercase tracking-widest text-gold mb-1">BOOK YOUR DATE</div>
+      <h3 id="modal-title" class="text-2xl font-serif text-editorial-body mb-2">Check Wedding Date Availability</h3>
+      <p class="text-xs text-editorial-muted mb-6">Receive customized pricing and package details directly on WhatsApp.</p>
+
+      <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1">Your Full Name *</label>
+          <input type="text" id="form-name" required placeholder="e.g. Radhika Sharma" class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body focus:border-gold focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1">WhatsApp Phone *</label>
+            <input type="tel" id="form-phone" required placeholder="e.g. +91 86700 83973" class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body focus:border-gold focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1">Wedding Date *</label>
+            <input type="date" id="form-date" required class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body focus:border-gold focus:outline-none [color-scheme:dark]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1">Location / City *</label>
+          <input type="text" id="form-location" required placeholder="e.g. Udaipur / Jaipur / Siliguri / Destination" class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body focus:border-gold focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1">Select Service *</label>
+          <div class="relative">
+            <select id="form-service" required class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body focus:border-gold focus:outline-none appearance-none pr-8">
+              <optgroup label="👑 Bridal Makeup Artistry">
+                <option value="👑 Signature Wedding Day Bridal Makeup">👑 Signature Wedding Day Bridal Makeup</option>
+                <option value="✨ Complete 3-Day Bridal Package (Mehendi, Sangeet, Wedding)">✨ Complete 3-Day Bridal Package (Mehendi, Sangeet, Wedding)</option>
+                <option value="🪞 Traditional Bengali Biye Makeup (with Chandan Art)">🪞 Traditional Bengali Biye Makeup (with Chandan Art)</option>
+                <option value="💃 Sangeet & Cocktail Party Makeup">💃 Sangeet & Cocktail Party Makeup</option>
+                <option value="🌿 Mehendi & Haldi Soft Glam">🌿 Mehendi & Haldi Soft Glam</option>
+                <option value="💎 Reception & Red Carpet Glamour">💎 Reception & Red Carpet Glamour</option>
+                <option value="💍 Engagement & Sagan Ceremony Makeup">💍 Engagement & Sagan Ceremony Makeup</option>
+                <option value="✈️ Destination Wedding (Bride & Family Package)">✈️ Destination Wedding (Bride & Family Package)</option>
+              </optgroup>
+              <optgroup label="🧖 In-Studio Salon & Pre-Care Treatments">
+                <option value="🧖 Hydra-Facial & 24K Gold Skin Infusion">🧖 Hydra-Facial & 24K Gold Skin Infusion</option>
+                <option value="💆 Full-Body Polish & Glow Therapy">💆 Full-Body Polish & Glow Therapy</option>
+                <option value="💇 Couture Bridal Bun & Floral Draping">💇 Couture Bridal Bun & Floral Draping</option>
+                <option value="✨ Nanoplastia & Deep Keratin Glass Hair Treatment">✨ Nanoplastia & Deep Keratin Glass Hair Treatment</option>
+                <option value="💅 Luxury Bridal Gel & Acrylic Nail Extensions">💅 Luxury Bridal Gel & Acrylic Nail Extensions</option>
+                <option value="🌸 Heritage Alta & Henna Calligraphy">🌸 Heritage Alta & Henna Calligraphy</option>
+                <option value="💄 Express Party & Cocktail HD Makeover">💄 Express Party & Cocktail HD Makeover</option>
+              </optgroup>
+              <optgroup label="🎓 Professional Academy & Masterclasses">
+                <option value="🎓 4-Week Professional Bridal Course (Academy)">🎓 4-Week Professional Bridal Course (Academy)</option>
+                <option value="👁️ 7-Day Eye Makeup Masterclass">👁️ 7-Day Eye Makeup Masterclass</option>
+                <option value="💄 2-Day Self Makeup Workshop">💄 2-Day Self Makeup Workshop</option>
+              </optgroup>
+            </select>
+            <div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gold">
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1">Ritual Timing Slot</label>
+          <div class="relative">
+            <select id="form-slot" class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body focus:border-gold focus:outline-none appearance-none pr-8">
+              <option value="Sunset / Evening Golden Hour (4 PM - 9 PM)">Sunset / Evening Golden Hour (4 PM - 9 PM)</option>
+              <option value="Morning / Dawn Muhurtham (6 AM - 12 PM)">Morning / Dawn Muhurtham (6 AM - 12 PM)</option>
+              <option value="Midnight Royal Pheras (10 PM - 3 AM)">Midnight Royal Pheras (10 PM - 3 AM)</option>
+              <option value="Full Day Multiple Transitions">Full Day Multiple Transitions</option>
+              <option value="Flexible / Pending Pandit Consultation">Flexible / Pending Pandit Consultation</option>
+            </select>
+            <div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gold">
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1">Outfit Details & Notes (Optional)</label>
+          <input type="text" id="form-notes" placeholder="e.g. Red lehenga with Polki jewelry..." class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2 text-xs text-editorial-body focus:border-gold focus:outline-none" />
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold via-gold-champagne to-gold text-obsidian font-mono text-xs uppercase font-bold tracking-widest shadow-gold-glow hover:scale-[1.02] transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer">
+          <i data-lucide="message-circle" class="w-4 h-4 text-obsidian"></i>
+          <span>Check Availability on WhatsApp ✦</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: LOOKBOOK KIT & PRODUCT BREAKDOWN DRAWER                            -->
+  <!-- ========================================================================= -->
+  <div id="look-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="relative w-full max-w-lg glass-card rounded-3xl p-6 sm:p-8 border border-gold/40 shadow-2xl scale-95 transition-transform duration-300" id="look-modal-card">
+      <button onclick="closeLookModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-editorial-muted hover:text-gold hover:border-gold transition-colors" aria-label="Close Modal">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div id="look-modal-category" class="text-xs font-mono uppercase tracking-widest text-gold mb-1">SIGNATURE STYLE DETAILS</div>
+      <h3 id="look-modal-title" class="text-2xl font-serif text-editorial-body mb-3">Look Overview</h3>
+      <p id="look-modal-desc" class="text-xs text-editorial-muted leading-relaxed mb-6 font-light"></p>
+
+      <div class="border-t border-white/10 pt-4">
+        <div class="text-[11px] font-mono text-gold-champagne uppercase mb-3 flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
+          <span>Premium Brands Used for this Look:</span>
+        </div>
+        <ul id="look-modal-products" class="space-y-2 text-xs font-mono text-editorial-body"></ul>
+      </div>
+
+      <div class="mt-8 pt-4 border-t border-white/10 flex justify-end">
+        <button onclick="closeLookModal()" class="px-6 py-2.5 rounded-full bg-gold/20 text-gold text-xs font-mono uppercase tracking-wider hover:bg-gold hover:text-obsidian transition-colors">
+          Close Overview
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: FULLSCREEN CINEMA REEL THEATER                                     -->
+  <!-- ========================================================================= -->
+  <div id="reel-theater-modal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="relative w-full max-w-sm sm:max-w-md h-[88vh] max-h-[780px] glass-card rounded-3xl overflow-hidden border border-gold/40 shadow-2xl flex flex-col scale-95 transition-transform duration-300" id="reel-theater-card">
+      
+      <!-- Top Theater Controls -->
+      <div class="absolute top-4 left-4 right-4 z-30 flex items-center justify-between pointer-events-auto">
+        <div class="flex items-center gap-2">
+          <img src="images/maitree_profile.jpg" alt="Maitree" class="w-8 h-8 rounded-full border border-gold/60 object-cover" />
+          <div class="flex flex-col">
+            <span class="text-xs font-serif font-semibold text-white">MUA Maitree Das</span>
+            <span class="text-[9px] font-mono text-gold-champagne/80">@maitrees_makeover</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Theater Audio Mute Toggle -->
+          <button onclick="toggleTheaterAudio()" class="w-9 h-9 rounded-full bg-obsidian/80 backdrop-blur-md border border-gold/40 text-gold flex items-center justify-center hover:bg-gold hover:text-obsidian transition-colors cursor-pointer" title="Toggle Sound">
+            <i data-lucide="volume-2" class="w-4 h-4" id="theater-audio-icon"></i>
+          </button>
+
+          <!-- Close Modal -->
+          <button onclick="closeReelTheater()" class="w-9 h-9 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/20 text-white hover:text-gold hover:border-gold transition-colors flex items-center justify-center cursor-pointer" title="Close Theater">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Video Container -->
+      <div class="relative flex-grow w-full h-full bg-black flex items-center justify-center cursor-pointer" onclick="toggleTheaterPlay()">
+        <video 
+          id="theater-video" 
+          playsinline 
+          loop 
+          class="w-full h-full object-cover"
+        ></video>
+
+        <!-- Center Theater Play Indicator -->
+        <div id="theater-play-indicator" class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-0 transition-opacity duration-300 z-20">
+          <div class="w-16 h-16 rounded-full bg-obsidian/80 backdrop-blur-md border border-gold/60 flex items-center justify-center text-gold shadow-2xl">
+            <i data-lucide="play" class="w-8 h-8 fill-current translate-x-0.5" id="theater-center-icon"></i>
+          </div>
+        </div>
+
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/40 pointer-events-none"></div>
+
+        <!-- Left / Right Navigation Buttons -->
+        <button onclick="prevTheaterReel(event)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-obsidian/80 backdrop-blur-md border border-gold/30 text-gold flex items-center justify-center hover:bg-gold hover:text-obsidian transition-all z-30 cursor-pointer shadow-lg" title="Previous Reel">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+
+        <button onclick="nextTheaterReel(event)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-obsidian/80 backdrop-blur-md border border-gold/30 text-gold flex items-center justify-center hover:bg-gold hover:text-obsidian transition-all z-30 cursor-pointer shadow-lg" title="Next Reel">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Bottom Theater Info & Controls -->
+      <div class="absolute bottom-0 inset-x-0 p-5 bg-gradient-to-t from-obsidian via-obsidian/95 to-transparent z-30 pointer-events-auto">
+        <!-- Progress Bar -->
+        <div class="w-full h-1 bg-white/20 rounded-full mb-3 overflow-hidden cursor-pointer" onclick="seekTheaterVideo(event)" id="theater-progress-bar">
+          <div id="theater-progress-fill" class="h-full bg-gradient-to-r from-gold to-gold-champagne w-0 transition-all"></div>
+        </div>
+
+        <div class="flex items-end justify-between gap-3">
+          <div>
+            <h4 id="theater-reel-title" class="text-sm font-serif font-semibold text-white">Reception Bride Transformation ✦</h4>
+            <p id="theater-reel-caption" class="text-xs text-editorial-muted mt-1 leading-snug line-clamp-2 font-light">Real transformation vlog by MUA Maitree Das.</p>
+          </div>
+
+          <a id="theater-ig-link" href="https://instagram.com/maitrees_makeover" target="_blank" class="shrink-0 px-3.5 py-1.5 rounded-full bg-gold/20 hover:bg-gold text-gold hover:text-obsidian border border-gold/40 text-[10px] font-mono uppercase font-bold flex items-center gap-1 transition-colors">
+            <span>Instagram</span>
+            <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT: LENIS, GSAP SCROLLTRIGGER, COMPARATOR & INTERACTION LOGIC      -->
+  <!-- ========================================================================= -->
+  <script>
+    // 1. Initialize Lucide Icons
+    lucide.createIcons();
+
+    // 2. Initialize Lenis Smooth Scroll (High-Luxury Inertial Scrolling)
+    let lenis;
+    try {
+      lenis = new Lenis({
+        duration: 1.2, // Smooth, cinematic scroll glide
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 1.0,
+        touchMultiplier: 1.5,
+        infinite: false
+      });
+
+      // Synchronize with GSAP ScrollTrigger & direct RAF loop
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+    } catch (e) {
+      console.warn('Lenis smooth scroll initialization skipped:', e);
+    }
+
+    // Global Smooth Scroll Helper
+    function smoothScrollTo(target, offset = -75) {
+      const el = typeof target === 'string' ? document.querySelector(target) : target;
+      if (!el) return;
+      if (lenis) {
+        lenis.scrollTo(el, {
+          offset: offset,
+          duration: 1.3,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+        });
+      } else {
+        const top = el.getBoundingClientRect().top + window.pageYOffset + offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }
+
+    // Global Event Listener for all internal anchor links (smooth glide on click)
+    document.addEventListener('click', (e) => {
+      const anchor = e.target.closest('a[href^="#"]');
+      if (anchor) {
+        const targetId = anchor.getAttribute('href');
+        if (targetId && targetId !== '#' && targetId.length > 1) {
+          const targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            smoothScrollTo(targetEl, -80);
+            try {
+              history.pushState(null, null, targetId);
+            } catch (err) {}
+          }
+        }
+      }
+    });
+
+    // 3. Custom Cursor Follower Logic
+    const cursorDot = document.getElementById('cursor-dot');
+    const cursorRing = document.getElementById('cursor-ring');
+
+    if (cursorDot && cursorRing) {
+      window.addEventListener('mousemove', (e) => {
+        cursorDot.style.left = `${e.clientX}px`;
+        cursorDot.style.top = `${e.clientY}px`;
+        
+        cursorRing.style.left = `${e.clientX}px`;
+        cursorRing.style.top = `${e.clientY}px`;
+      });
+
+      // Hover enlargement on interactive items
+      document.querySelectorAll('a, button, input, select, .slider-img-container').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursorRing.style.width = '55px';
+          cursorRing.style.height = '55px';
+          cursorRing.style.borderColor = 'rgba(212, 175, 55, 0.8)';
+        });
+        el.addEventListener('mouseleave', () => {
+          cursorRing.style.width = '36px';
+          cursorRing.style.height = '36px';
+          cursorRing.style.borderColor = 'rgba(212, 175, 55, 0.4)';
+        });
+      });
+    }
+
+    // 4. GSAP SCROLLTRIGGER SECTION-SPECIFIC MOTION ARCHITECTURE
+    gsap.registerPlugin(ScrollTrigger);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      
+      // -----------------------------------------------------------------------
+      // HELPER: Kinetic Word Masking for Typography
+      // -----------------------------------------------------------------------
+      const titleEl = document.querySelector('.hero-title');
+      if (titleEl) {
+        titleEl.innerHTML = `
+          <span class="block overflow-hidden pb-1"><span class="inline-block kinetic-word-item translate-y-[110%]">Makeup for Your</span></span>
+          <span class="block overflow-hidden"><span class="inline-block kinetic-word-item translate-y-[110%] italic font-normal gold-gradient-text mt-1 md:mt-2">Most Beautiful Moments.</span></span>
+        `;
+      }
+
+      // =======================================================================
+      // 1. HERO SECTION: KINETIC SPLIT-TEXT & APERTURE EXPANSION
+      // =======================================================================
+      const heroTl = gsap.timeline({ defaults: { ease: 'power4.out', duration: 1.2 } });
+      heroTl
+        .to('.hero-title .kinetic-word-item', {
+          y: '0%',
+          stagger: 0.12,
+          duration: 1.2,
+          ease: 'power4.out'
+        })
+        .from('.hero-desc', { opacity: 0, y: 25, duration: 1, ease: 'power3.out' }, '-=0.8')
+        .from('.hero-buttons', { opacity: 0, y: 20, duration: 0.8, ease: 'power3.out' }, '-=0.6');
+
+      // Hero Ambient Radial Glow Scale linked to initial scroll scrub
+      const heroGlow = document.getElementById('hero-glow-layer');
+      if (heroGlow) {
+        gsap.fromTo(heroGlow,
+          { scale: 1.0, opacity: 0.8 },
+          {
+            scale: 1.35,
+            opacity: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#hero',
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 1
+            }
+          }
+        );
+      }
+
+      // Smooth Stat Counter Easing
+      document.querySelectorAll('[data-counter]').forEach(el => {
+        const targetVal = parseInt(el.getAttribute('data-counter'), 10);
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 90%',
+          once: true,
+          onEnter: () => {
+            gsap.fromTo(el, 
+              { innerText: 0 },
+              {
+                innerText: targetVal,
+                duration: 2.2,
+                snap: { innerText: 1 },
+                ease: 'power2.out',
+                onUpdate: function () {
+                  el.innerText = Math.ceil(this.targets()[0].innerText) + '+';
+                }
+              }
+            );
+          }
+        });
+      });
+
+      // =======================================================================
+      // 2. "WHY CHOOSE US" SECTION: 3D CARD TILT & MAGNETIC POP-IN
+      // =======================================================================
+      gsap.fromTo('#distinction .distinction-card', 
+        { opacity: 0, y: 35 },
+        {
+          opacity: 1,
+          y: 0,
+          stagger: 0.1,
+          duration: 0.8,
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '#distinction',
+            start: 'top 85%',
+            once: true
+          }
+        }
+      );
+
+      // Interactive Cursor Micro-Tilt physics on Bento Cards
+      document.querySelectorAll('#distinction .distinction-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          gsap.to(card, {
+            rotateY: (x / rect.width) * 8,
+            rotateX: -(y / rect.height) * 8,
+            duration: 0.35,
+            ease: 'power2.out'
+          });
+        });
+        card.addEventListener('mouseleave', () => {
+          gsap.to(card, {
+            rotateX: 0,
+            rotateY: 0,
+            duration: 0.6,
+            ease: 'power2.out'
+          });
+        });
+      });
+
+      // =======================================================================
+      // 3. THE PHILOSOPHY STORY: REVEAL & PROCESS PROGRESSION
+      // =======================================================================
+      gsap.fromTo('.philosophy-card',
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1,
+          y: 0,
+          stagger: 0.1,
+          duration: 0.8,
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '#philosophy',
+            start: 'top 85%',
+            once: true
+          }
+        }
+      );
+
+      // =======================================================================
+      // 4. BEFORE / AFTER SECTION: SCALE-UP REVEAL & HANDLE AUTO-TEASE
+      // =======================================================================
+      const comparisonBox = document.getElementById('comparison-container');
+      if (comparisonBox) {
+        gsap.fromTo(comparisonBox,
+          { scale: 0.94, borderRadius: '36px' },
+          {
+            scale: 1,
+            borderRadius: '24px',
+            scrollTrigger: {
+              trigger: '#transformation',
+              start: 'top 80%',
+              end: 'top 40%',
+              scrub: 0.6
+            }
+          }
+        );
+
+        // Auto-Tease Divider Handle on first scroll trigger entry
+        let hasTeased = false;
+        ScrollTrigger.create({
+          trigger: '#transformation',
+          start: 'top 70%',
+          once: true,
+          onEnter: () => {
+            if (!hasTeased) {
+              hasTeased = true;
+              const teaseObj = { pos: 50 };
+              gsap.timeline({ delay: 0.2 })
+                .to(teaseObj, {
+                  pos: 35,
+                  duration: 0.4,
+                  ease: 'power2.inOut',
+                  onUpdate: () => updateComparator(teaseObj.pos)
+                })
+                .to(teaseObj, {
+                  pos: 65,
+                  duration: 0.6,
+                  ease: 'power2.inOut',
+                  onUpdate: () => updateComparator(teaseObj.pos)
+                })
+                .to(teaseObj, {
+                  pos: 50,
+                  duration: 0.4,
+                  ease: 'power2.out',
+                  onUpdate: () => updateComparator(teaseObj.pos)
+                });
+            }
+          }
+        });
+      }
+
+      // =======================================================================
+      // 4B. REAL BRIDES & REAL LOOKS: STAGGERED ELEVATION
+      // =======================================================================
+      gsap.fromTo('#reallooks .reallook-card',
+        { opacity: 0, y: 35 },
+        {
+          opacity: 1,
+          y: 0,
+          stagger: 0.1,
+          duration: 0.8,
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '#reallooks',
+            start: 'top 85%',
+            once: true
+          }
+        }
+      );
+
+      // =======================================================================
+      // 4C. REELS & LOOKS IN MOTION: POP-IN STAGGER
+      // =======================================================================
+      gsap.fromTo('#reels .reel-card',
+        { opacity: 0, y: 35, scale: 0.95 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          stagger: 0.1,
+          duration: 0.8,
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '#reels',
+            start: 'top 85%',
+            once: true
+          }
+        }
+      );
+
+      // =======================================================================
+      // 5. OCCASION LOOKBOOK: HORIZONTAL CARD PARALLAX & ASYMMETRIC STAGGER
+      // =======================================================================
+      gsap.fromTo('.lookbook-card',
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1,
+          y: 0,
+          stagger: 0.12,
+          duration: 0.9,
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '#lookbook',
+            start: 'top 85%',
+            once: true
+          }
+        }
+      );
+
+      // Lookbook internal image parallax scrub
+      document.querySelectorAll('.lookbook-parallax-img').forEach(img => {
+        gsap.fromTo(img,
+          { yPercent: -8 },
+          {
+            yPercent: 8,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: img.closest('.lookbook-card'),
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1
+            }
+          }
+        );
+      });
+
+      // =======================================================================
+      // 6. THE ACADEMY & MASTERCLASSES: BORDER-BEAM SWEEP & CHECKLIST STAGGER
+      // =======================================================================
+      ScrollTrigger.create({
+        trigger: '#academy',
+        start: 'top 75%',
+        once: true,
+        onEnter: () => {
+          document.querySelectorAll('.academy-course-card').forEach(card => {
+            card.classList.add('border-beam-animate');
+          });
+        }
+      });
+
+      gsap.fromTo('.academy-checklist li', 
+        { scale: 0.8, opacity: 0, x: -10 },
+        {
+          scale: 1,
+          opacity: 1,
+          x: 0,
+          stagger: 0.04,
+          duration: 0.5,
+          ease: 'back.out(1.4)',
+          clearProps: 'all',
+          scrollTrigger: {
+            trigger: '#academy',
+            start: 'top 75%',
+            once: true
+          }
+        }
+      );
+
+      // =======================================================================
+      // 7. SALON & STUDIO LOCATION: REVEAL-FROM-CENTER & MAP CLIP-PATH & SERVICE ACCORDION GLIDE
+      // =======================================================================
+      const studioImage = document.querySelector('#studio .aspect-\\[16\\/10\\]');
+      if (studioImage) {
+        gsap.fromTo(studioImage,
+          { clipPath: 'circle(15% at 50% 50%)' },
+          {
+            clipPath: 'circle(100% at 50% 50%)',
+            duration: 1.2,
+            ease: 'power3.inOut',
+            clearProps: 'clipPath',
+            scrollTrigger: {
+              trigger: '#studio',
+              start: 'top 80%',
+              once: true
+            }
+          }
+        );
+      }
+
+      // Studio Salon Services Slide-In Glide
+      gsap.fromTo('.studio-service-card',
+        { opacity: 0, y: 35 },
+        {
+          opacity: 1,
+          y: 0,
+          stagger: 0.08,
+          duration: 0.8,
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '#studio',
+            start: 'top 85%',
+            once: true
+          }
+        }
+      );
+
+      // =======================================================================
+      // 8. CLIENT TESTIMONIALS & VIP CTA: VELVET CURTAIN EXIT & MAGNETIC CTA BUTTON
+      // =======================================================================
+      gsap.fromTo('#testimonials .glass-card',
+        { opacity: 0, y: 35 },
+        {
+          opacity: 1,
+          y: 0,
+          stagger: 0.12,
+          duration: 0.8,
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '#testimonials',
+            start: 'top 85%',
+            once: true
+          }
+        }
+      );
+
+      // Refresh ScrollTrigger positions after page assets load
+      window.addEventListener('load', () => {
+        ScrollTrigger.refresh();
+      });
+      setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 300);
+      setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 1000);
+
+      // Magnetic Pull on Primary VIP CTA Buttons
+      document.querySelectorAll('.hero-buttons a, #inpage-inquiry-form button[type="submit"]').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+          const distX = e.clientX - centerX;
+          const distY = e.clientY - centerY;
+          gsap.to(btn, {
+            x: distX * 0.35,
+            y: distY * 0.35,
+            duration: 0.3,
+            ease: 'power2.out'
+          });
+        });
+        btn.addEventListener('mouseleave', () => {
+          gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+        });
+      });
+
+    });
+
+    // 5. Interactive Before/After Split Comparator Logic
+    const compContainer = document.getElementById('comparison-container');
+    const clippedLayer = document.getElementById('clipped-after-layer');
+    const divider = document.getElementById('slider-divider');
+    const rangeInput = document.getElementById('comparator-range-input');
+    const percentText = document.getElementById('slider-percentage-text');
+
+    function updateComparator(percentage) {
+      const clamped = Math.max(0, Math.min(100, percentage));
+      clippedLayer.style.clipPath = `polygon(0 0, ${clamped}% 0, ${clamped}% 100%, 0 100%)`;
+      divider.style.left = `${clamped}%`;
+      if (percentText) percentText.innerText = `${Math.round(clamped)}%`;
+      if (rangeInput) rangeInput.value = clamped;
+    }
+
+    if (rangeInput) {
+      rangeInput.addEventListener('input', (e) => {
+        updateComparator(e.target.value);
+      });
+    }
+
+    if (compContainer) {
+      let isDragging = false;
+
+      const handlePointerMove = (e) => {
+        if (!isDragging) return;
+        const rect = compContainer.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const offset = clientX - rect.left;
+        const pct = (offset / rect.width) * 100;
+        updateComparator(pct);
+      };
+
+      compContainer.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        handlePointerMove(e);
+      });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+      window.addEventListener('mousemove', handlePointerMove);
+
+      compContainer.addEventListener('touchstart', (e) => {
+        isDragging = true;
+        handlePointerMove(e);
+      }, { passive: true });
+      window.addEventListener('touchend', () => { isDragging = false; });
+      window.addEventListener('touchmove', handlePointerMove, { passive: true });
+    }
+
+    // 6. Mobile Drawer Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const menuIcon = document.getElementById('menu-icon');
+    let isMenuOpen = false;
+
+    if (mobileMenuBtn && mobileDrawer) {
+      mobileMenuBtn.addEventListener('click', () => {
+        isMenuOpen = !isMenuOpen;
+        if (isMenuOpen) {
+          mobileDrawer.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-4');
+          mobileDrawer.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+        } else {
+          mobileDrawer.classList.add('opacity-0', 'pointer-events-none', '-translate-y-4');
+          mobileDrawer.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+        }
+      });
+
+      // Close mobile drawer and smoothly scroll to target section
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          isMenuOpen = false;
+          mobileDrawer.classList.add('opacity-0', 'pointer-events-none', '-translate-y-4');
+          mobileDrawer.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+
+          if (href && href.startsWith('#') && href.length > 1) {
+            e.preventDefault();
+            setTimeout(() => {
+              smoothScrollTo(href, -80);
+              try { history.pushState(null, null, href); } catch (err) {}
+            }, 120);
+          }
+        });
+      });
+    }
+
+    // 7. Sensory Audio Chime via Web Audio API
+    const soundBtn = document.getElementById('sound-toggle-btn');
+    let audioCtx = null;
+
+    function playLuxuryChime() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime); // A5 note
+        osc.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.4); // E6 note
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.2);
+      } catch (err) {
+        console.log('Audio ambience not supported or permitted.');
+      }
+    }
+
+    if (soundBtn) {
+      soundBtn.addEventListener('click', () => {
+        playLuxuryChime();
+        soundBtn.classList.add('text-gold', 'scale-110');
+        setTimeout(() => soundBtn.classList.remove('scale-110'), 300);
+      });
+    }
+
+    // 8. Interactive Modals: Date Check & Lookbook Details
+    const bookingModal = document.getElementById('booking-modal');
+    const bookingCard = document.getElementById('booking-modal-card');
+    const lookModal = document.getElementById('look-modal');
+    const lookCard = document.getElementById('look-modal-card');
+
+    function openBookingModal(title = 'Check Wedding Date Availability') {
+      document.getElementById('modal-title').innerText = title;
+      bookingModal.classList.remove('opacity-0', 'pointer-events-none');
+      bookingCard.classList.remove('scale-95');
+      bookingCard.classList.add('scale-100');
+    }
+
+    function closeBookingModal() {
+      bookingModal.classList.add('opacity-0', 'pointer-events-none');
+      bookingCard.classList.remove('scale-100');
+      bookingCard.classList.add('scale-95');
+    }
+
+    // 8. In-Page & Modal VIP Inquiry WhatsApp Submissions
+    function handleInpageInquirySubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('inquiry-name').value.trim();
+      const phone = document.getElementById('inquiry-phone').value.trim();
+      const date = document.getElementById('inquiry-date').value;
+      const loc = document.getElementById('inquiry-location').value.trim();
+      const makeupType = document.getElementById('inquiry-makeup-type').value;
+      const slot = document.getElementById('inquiry-slot').value;
+      const notes = document.getElementById('inquiry-notes').value.trim();
+
+      const lines = [
+        `✦ *MAITREE ARTISTRY & ACADEMY — VIP INQUIRY* ✦`,
+        ``,
+        `👤 *Bride / Client:* ${name}`,
+        `📱 *Contact No:* ${phone}`,
+        `📅 *Wedding / Event Date:* ${date}`,
+        `📍 *Location / Venue:* ${loc}`,
+        `💄 *Makeup Artistry:* ${makeupType}`,
+        `⏰ *Timing Slot:* ${slot}`,
+        notes ? `📝 *Notes & Outfit Details:* ${notes}` : ``,
+        ``,
+        `Kindly share availability, lookbook itinerary, and pricing package. Thank you!`
+      ].filter(line => line !== null).join('\n');
+
+      const whatsappUrl = `https://wa.me/918670083973?text=${encodeURIComponent(lines)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('form-name').value.trim();
+      const phone = document.getElementById('form-phone').value.trim();
+      const date = document.getElementById('form-date').value;
+      const loc = document.getElementById('form-location').value.trim();
+      const service = document.getElementById('form-service').value;
+      const slot = document.getElementById('form-slot') ? document.getElementById('form-slot').value : 'Sunset / Evening';
+      const notes = document.getElementById('form-notes') ? document.getElementById('form-notes').value.trim() : '';
+
+      const lines = [
+        `✦ *MAITREE ARTISTRY — ATELIER CONCIERGE INQUIRY* ✦`,
+        ``,
+        `👤 *Bride / Client:* ${name}`,
+        `📱 *Phone:* ${phone}`,
+        `📅 *Event Date:* ${date}`,
+        `📍 *Venue / City:* ${loc}`,
+        `💄 *Selected Makeup Style:* ${service}`,
+        `⏰ *Timing:* ${slot}`,
+        notes ? `📝 *Notes:* ${notes}` : ``,
+        ``,
+        `Please confirm date availability and next consultation steps.`
+      ].filter(line => line !== null).join('\n');
+
+      const whatsappUrl = `https://wa.me/918670083973?text=${encodeURIComponent(lines)}`;
+      window.open(whatsappUrl, '_blank');
+      closeBookingModal();
+    }
+
+    function openLookModal(title, category, desc, products) {
+      document.getElementById('look-modal-title').innerText = title;
+      document.getElementById('look-modal-category').innerText = `RITUAL ARCHITECTURE // ${category.toUpperCase()}`;
+      document.getElementById('look-modal-desc').innerText = desc;
+      
+      const prodList = document.getElementById('look-modal-products');
+      prodList.innerHTML = '';
+      products.forEach(p => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center gap-2 text-editorial-body';
+        li.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-gold"></span><span>${p}</span>`;
+        prodList.appendChild(li);
+      });
+
+      lookModal.classList.remove('opacity-0', 'pointer-events-none');
+      lookCard.classList.remove('scale-95');
+      lookCard.classList.add('scale-100');
+    }
+
+    function closeLookModal() {
+      lookModal.classList.add('opacity-0', 'pointer-events-none');
+      lookCard.classList.remove('scale-100');
+      lookCard.classList.add('scale-95');
+    }
+
+    // Close modals when clicking backdrop
+    if (bookingModal) {
+      bookingModal.addEventListener('click', (e) => {
+        if (e.target === bookingModal) closeBookingModal();
+      });
+    }
+    if (lookModal) {
+      lookModal.addEventListener('click', (e) => {
+        if (e.target === lookModal) closeLookModal();
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. Interactive In-Website Video Reel System
+    // -------------------------------------------------------------------------
+    const REELS_DATA = [
+      {
+        src: 'videos/reel_DcbOACdiccU.mp4',
+        poster: 'images/ig_2_DcbOACdiccU.jpg',
+        title: 'Reception Bride Transformation ✦',
+        caption: '8th July Grand Reception Bride makeover by MUA Maitree Das.',
+        igUrl: 'https://www.instagram.com/p/DcbOACdiccU/'
+      },
+      {
+        src: 'videos/reel_DcXuUHtvhOS.mp4',
+        poster: 'images/ig_3_DcXuUHtvhOS.jpg',
+        title: 'Engagement Glam & Soft Glow ✦',
+        caption: 'Luminous dewy pastel glow and subtle winged liner for Ring Ceremony.',
+        igUrl: 'https://www.instagram.com/p/DcXuUHtvhOS/'
+      },
+      {
+        src: 'videos/reel_Db-ofVfvuxv.mp4',
+        poster: 'images/ig_6_Db-ofVfvuxv.jpg',
+        title: "Bride's Joyful Half-Look Reaction ✦",
+        caption: "Emotional, happy smile when the bride sees her makeup in progress!",
+        igUrl: 'https://www.instagram.com/p/Db-ofVfvuxv/'
+      },
+      {
+        src: 'videos/reel_Dci8rRcv6sT.mp4',
+        poster: 'images/ig_1_Dci8rRcv6sT.jpg',
+        title: 'Bridal Hair Transformation & Styling ✦',
+        caption: 'Couture hair styling, glass nanoplastia, and traditional floral setting.',
+        igUrl: 'https://www.instagram.com/p/Dci8rRcv6sT/'
+      }
+    ];
+
+    function handleReelCardClick(index) {
+      const vid = document.getElementById(`inline-reel-${index}`);
+      const overlay = document.getElementById(`play-overlay-${index}`);
+      const status = document.getElementById(`reel-status-${index}`);
+
+      if (!vid) return;
+
+      // Pause other inline videos
+      REELS_DATA.forEach((_, i) => {
+        if (i !== index) {
+          const other = document.getElementById(`inline-reel-${i}`);
+          const otherOverlay = document.getElementById(`play-overlay-${i}`);
+          const otherStatus = document.getElementById(`reel-status-${i}`);
+          if (other && !other.paused) {
+            other.pause();
+            if (otherOverlay) otherOverlay.classList.remove('opacity-0');
+            if (otherStatus) otherStatus.textContent = 'VIDEO REEL';
+          }
+        }
+      });
+
+      if (vid.paused) {
+        vid.play().then(() => {
+          if (overlay) overlay.classList.add('opacity-0');
+          if (status) status.textContent = 'PLAYING LIVE';
+        }).catch(err => console.log('Autoplay prevented:', err));
+      } else {
+        vid.pause();
+        if (overlay) overlay.classList.remove('opacity-0');
+        if (status) status.textContent = 'PAUSED';
+      }
+    }
+
+    function toggleCardAudio(index, event) {
+      if (event) event.stopPropagation();
+      const vid = document.getElementById(`inline-reel-${index}`);
+      const icon = document.getElementById(`audio-icon-${index}`);
+      if (!vid) return;
+
+      vid.muted = !vid.muted;
+      if (vid.muted) {
+        if (icon) icon.setAttribute('data-lucide', 'volume-x');
+      } else {
+        if (icon) icon.setAttribute('data-lucide', 'volume-2');
+        if (vid.paused) vid.play();
+      }
+      lucide.createIcons();
+    }
+
+    // Theater Modal State
+    let currentTheaterIndex = 0;
+    const theaterModal = document.getElementById('reel-theater-modal');
+    const theaterCard = document.getElementById('reel-theater-card');
+    const theaterVid = document.getElementById('theater-video');
+    const theaterTitle = document.getElementById('theater-reel-title');
+    const theaterCaption = document.getElementById('theater-reel-caption');
+    const theaterIgLink = document.getElementById('theater-ig-link');
+    const theaterProgressFill = document.getElementById('theater-progress-fill');
+    const theaterAudioIcon = document.getElementById('theater-audio-icon');
+
+    function openReelTheater(index, event) {
+      if (event) event.stopPropagation();
+      currentTheaterIndex = index;
+      const data = REELS_DATA[index];
+      if (!data || !theaterModal || !theaterVid) return;
+
+      // Pause any running inline cards
+      REELS_DATA.forEach((_, i) => {
+        const cVid = document.getElementById(`inline-reel-${i}`);
+        const cOverlay = document.getElementById(`play-overlay-${i}`);
+        const cStatus = document.getElementById(`reel-status-${i}`);
+        if (cVid && !cVid.paused) {
+          cVid.pause();
+          if (cOverlay) cOverlay.classList.remove('opacity-0');
+          if (cStatus) cStatus.textContent = 'VIDEO REEL';
+        }
+      });
+
+      theaterVid.src = data.src;
+      theaterVid.poster = data.poster;
+      theaterTitle.textContent = data.title;
+      theaterCaption.textContent = data.caption;
+      theaterIgLink.href = data.igUrl;
+      theaterVid.muted = false; // Unmuted by default in cinema theater
+
+      theaterModal.classList.remove('opacity-0', 'pointer-events-none');
+      theaterModal.classList.add('opacity-100', 'pointer-events-auto');
+      theaterCard.classList.remove('scale-95');
+      theaterCard.classList.add('scale-100');
+
+      theaterVid.play().catch(e => {
+        theaterVid.muted = true;
+        if (theaterAudioIcon) theaterAudioIcon.setAttribute('data-lucide', 'volume-x');
+        theaterVid.play();
+        lucide.createIcons();
+      });
+
+      lucide.createIcons();
+    }
+
+    function closeReelTheater() {
+      if (!theaterModal || !theaterVid) return;
+      theaterVid.pause();
+      theaterModal.classList.add('opacity-0', 'pointer-events-none');
+      theaterModal.classList.remove('opacity-100', 'pointer-events-auto');
+      theaterCard.classList.add('scale-95');
+      theaterCard.classList.remove('scale-100');
+    }
+
+    function toggleTheaterPlay() {
+      if (!theaterVid) return;
+      const indicator = document.getElementById('theater-play-indicator');
+      const icon = document.getElementById('theater-center-icon');
+
+      if (theaterVid.paused) {
+        theaterVid.play();
+        if (icon) icon.setAttribute('data-lucide', 'play');
+      } else {
+        theaterVid.pause();
+        if (icon) icon.setAttribute('data-lucide', 'pause');
+      }
+      lucide.createIcons();
+
+      if (indicator) {
+        indicator.classList.remove('opacity-0');
+        setTimeout(() => {
+          indicator.classList.add('opacity-0');
+        }, 500);
+      }
+    }
+
+    function toggleTheaterAudio() {
+      if (!theaterVid) return;
+      theaterVid.muted = !theaterVid.muted;
+      if (theaterAudioIcon) {
+        theaterAudioIcon.setAttribute('data-lucide', theaterVid.muted ? 'volume-x' : 'volume-2');
+        lucide.createIcons();
+      }
+    }
+
+    function prevTheaterReel(event) {
+      if (event) event.stopPropagation();
+      let nextIdx = currentTheaterIndex - 1;
+      if (nextIdx < 0) nextIdx = REELS_DATA.length - 1;
+      openReelTheater(nextIdx);
+    }
+
+    function nextTheaterReel(event) {
+      if (event) event.stopPropagation();
+      let nextIdx = currentTheaterIndex + 1;
+      if (nextIdx >= REELS_DATA.length) nextIdx = 0;
+      openReelTheater(nextIdx);
+    }
+
+    if (theaterVid) {
+      theaterVid.addEventListener('timeupdate', () => {
+        if (theaterProgressFill && theaterVid.duration) {
+          const pct = (theaterVid.currentTime / theaterVid.duration) * 100;
+          theaterProgressFill.style.width = `${pct}%`;
+        }
+      });
+    }
+
+    function seekTheaterVideo(e) {
+      if (!theaterVid || !theaterVid.duration) return;
+      const bar = document.getElementById('theater-progress-bar');
+      const rect = bar.getBoundingClientRect();
+      const pos = (e.clientX - rect.left) / rect.width;
+      theaterVid.currentTime = pos * theaterVid.duration;
+    }
+
+    // Close theater on backdrop click or ESC key
+    if (theaterModal) {
+      theaterModal.addEventListener('click', (e) => {
+        if (e.target === theaterModal) closeReelTheater();
+      });
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeReelTheater();
+        closeBookingModal();
+        closeLookModal();
+      }
+    });
+  </script>
+</body>
+</html>

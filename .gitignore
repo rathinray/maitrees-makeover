@@ -1,0 +1,12 @@
+# System Files
+.DS_Store
+Thumbs.db
+*.log
+
+# Dependencies
+node_modules/
+
+# Raw scraped dumps
+fb_dump.html
+ig_profile.json
+ig_page2.json
