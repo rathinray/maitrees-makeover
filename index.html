@@ -2217,20 +2217,38 @@
         </p>
 
         <!-- Dedicated In-Page Inquiry Form -->
-        <form id="inpage-inquiry-form" onsubmit="handleInpageInquirySubmit(event)" class="w-full mt-10 text-left space-y-5 bg-obsidian-card/90 p-6 sm:p-8 rounded-2xl border border-gold/25 backdrop-blur-xl shadow-2xl">
-          
+        <form id="inpage-inquiry-form" onsubmit="handleInpageInquirySubmit(event)" class="w-full mt-10 text-left space-y-6 bg-obsidian-card/95 p-6 sm:p-8 md:p-10 rounded-3xl border border-gold/30 backdrop-blur-2xl shadow-[0_12px_50px_rgba(0,0,0,0.8)] relative overflow-hidden">
+          <div class="absolute -right-20 -top-20 w-64 h-64 bg-gold/10 rounded-full blur-[90px] pointer-events-none"></div>
+
+          <!-- Quick Service Chips Selector -->
+          <div>
+            <label class="block text-[11px] font-mono uppercase tracking-widest text-gold-champagne mb-2 flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
+              <span>Quick Select Desired Service:</span>
+            </label>
+            <div class="flex flex-wrap gap-2" id="service-quick-chips">
+              <button type="button" onclick="selectQuickService('👑 Signature Wedding Day Bridal Makeup', this)" class="service-chip active px-3.5 py-1.5 rounded-full text-xs font-mono border border-gold bg-gold text-obsidian font-semibold transition-all cursor-pointer">👑 Bengali Bridal</button>
+              <button type="button" onclick="selectQuickService('💎 Reception & Red Carpet Glamour', this)" class="service-chip px-3.5 py-1.5 rounded-full text-xs font-mono border border-gold/30 bg-obsidian-surface text-editorial-body hover:border-gold hover:text-gold transition-all cursor-pointer">💎 Reception Glam</button>
+              <button type="button" onclick="selectQuickService('💍 Engagement & Sagan Ceremony Makeup', this)" class="service-chip px-3.5 py-1.5 rounded-full text-xs font-mono border border-gold/30 bg-obsidian-surface text-editorial-body hover:border-gold hover:text-gold transition-all cursor-pointer">💍 Engagement Look</button>
+              <button type="button" onclick="selectQuickService('🌿 Mehendi & Haldi Soft Glam', this)" class="service-chip px-3.5 py-1.5 rounded-full text-xs font-mono border border-gold/30 bg-obsidian-surface text-editorial-body hover:border-gold hover:text-gold transition-all cursor-pointer">🌿 Mehendi / Haldi</button>
+              <button type="button" onclick="selectQuickService('🧖 Hydra-Facial & 24K Gold Skin Infusion', this)" class="service-chip px-3.5 py-1.5 rounded-full text-xs font-mono border border-gold/30 bg-obsidian-surface text-editorial-body hover:border-gold hover:text-gold transition-all cursor-pointer">🧖 Pre-Bridal Spa</button>
+              <button type="button" onclick="selectQuickService('🎓 4-Week Professional Bridal Course (Academy)', this)" class="service-chip px-3.5 py-1.5 rounded-full text-xs font-mono border border-gold/30 bg-obsidian-surface text-editorial-body hover:border-gold hover:text-gold transition-all cursor-pointer">🎓 Academy Course</button>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <!-- Full Name -->
             <div>
               <label for="inquiry-name" class="block text-[11px] font-mono uppercase tracking-wider text-gold-champagne mb-1.5 flex items-center gap-1.5">
                 <i data-lucide="user" class="w-3.5 h-3.5 text-gold"></i>
-                <span>Your Full Name *</span>
+                <span>Bride / Client Name *</span>
               </label>
               <input 
                 type="text" 
                 id="inquiry-name" 
                 required 
                 placeholder="e.g. Radhika Sharma" 
+                oninput="updateWhatsAppLivePreview()"
                 class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-3 text-xs text-editorial-body placeholder:text-editorial-muted/50 focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors"
               />
             </div>
@@ -2239,13 +2257,14 @@
             <div>
               <label for="inquiry-phone" class="block text-[11px] font-mono uppercase tracking-wider text-gold-champagne mb-1.5 flex items-center gap-1.5">
                 <i data-lucide="phone" class="w-3.5 h-3.5 text-gold"></i>
-                <span>WhatsApp Contact No. *</span>
+                <span>WhatsApp Phone Number *</span>
               </label>
               <input 
                 type="tel" 
                 id="inquiry-phone" 
                 required 
                 placeholder="e.g. +91 86700 83973" 
+                oninput="updateWhatsAppLivePreview()"
                 class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-3 text-xs text-editorial-body placeholder:text-editorial-muted/50 focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors"
               />
             </div>
@@ -2262,6 +2281,7 @@
                 type="date" 
                 id="inquiry-date" 
                 required 
+                oninput="updateWhatsAppLivePreview()"
                 class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-3 text-xs text-editorial-body focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors [color-scheme:dark]"
               />
             </div>
@@ -2276,7 +2296,8 @@
                 type="text" 
                 id="inquiry-location" 
                 required 
-                placeholder="e.g. Udaipur / Jaipur / Siliguri / Destination" 
+                placeholder="e.g. Gangarampur / Siliguri / Destination Venue" 
+                oninput="updateWhatsAppLivePreview()"
                 class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-3 text-xs text-editorial-body placeholder:text-editorial-muted/50 focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors"
               />
             </div>
@@ -2287,12 +2308,13 @@
             <div>
               <label for="inquiry-makeup-type" class="block text-[11px] font-mono uppercase tracking-wider text-gold-champagne mb-1.5 flex items-center gap-1.5">
                 <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
-                <span>Select Makeup Service *</span>
+                <span>Selected Makeup Service *</span>
               </label>
               <div class="relative">
                 <select 
                   id="inquiry-makeup-type" 
                   required 
+                  onchange="updateWhatsAppLivePreview()"
                   class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-3 text-xs text-editorial-body focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors appearance-none cursor-pointer pr-10"
                 >
                   <optgroup label="👑 Bridal Makeup Artistry">
@@ -2335,6 +2357,7 @@
               <div class="relative">
                 <select 
                   id="inquiry-slot" 
+                  onchange="updateWhatsAppLivePreview()"
                   class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-3 text-xs text-editorial-body focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors appearance-none cursor-pointer pr-10"
                 >
                   <option value="Sunset / Evening Golden Hour (4 PM - 9 PM)" selected>Sunset / Evening Golden Hour (4 PM - 9 PM)</option>
@@ -2359,19 +2382,46 @@
             <textarea 
               id="inquiry-notes" 
               rows="2" 
-              placeholder="e.g. Red Sabyasachi lehenga with Polki jewellery, sensitive skin prep requested..."
+              placeholder="e.g. Red Banarasi saree with gold jewellery, sensitive skin prep requested..."
+              oninput="updateWhatsAppLivePreview()"
               class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body placeholder:text-editorial-muted/50 focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors resize-none"
             ></textarea>
           </div>
 
+          <!-- Live WhatsApp Message Preview Card -->
+          <div class="rounded-2xl p-4 bg-obsidian-surface/90 border border-gold/25 flex flex-col gap-2.5 shadow-inner">
+            <div class="flex items-center justify-between text-[11px] font-mono text-gold-champagne">
+              <span class="flex items-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+                <span class="font-bold tracking-wider">LIVE WHATSAPP DOCKET PREVIEW</span>
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[9px] font-mono border border-emerald-500/30 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>DIRECT TO MUA MAITREE DAS (+91 86700 83973)</span>
+              </span>
+            </div>
+            <div id="live-whatsapp-preview" class="text-xs font-mono text-editorial-body/90 bg-black/70 p-4 rounded-xl border border-white/5 whitespace-pre-line leading-relaxed select-none font-light">
+              ✦ MAITREE'S MAKEOVER — BRIDAL BOOKING INQUIRY ✦
+              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+              👰 Bride / Client: [Your Name]
+              📱 Contact No: [Your WhatsApp Number]
+              📅 Event Date: [Select Date]
+              📍 Location: [Your Venue / City]
+              💄 Service: 👑 Signature Wedding Day Bridal Makeup
+              ⏰ Timing: Sunset / Evening Golden Hour (4 PM - 9 PM)
+              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+              ✨ Sent via MaitreesMakeover.com
+            </div>
+          </div>
+
           <!-- Direct WhatsApp Submission CTA Button -->
-          <div class="pt-2">
+          <div class="pt-1">
             <button 
               type="submit" 
-              class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-gold via-gold-champagne to-gold text-obsidian font-mono text-xs uppercase font-bold tracking-luxury shadow-gold-glow hover:shadow-[0_0_35px_rgba(212,175,55,0.7)] hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-3 cursor-pointer group"
+              class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-gold via-gold-champagne to-gold text-obsidian font-mono text-xs uppercase font-bold tracking-luxury shadow-gold-glow hover:shadow-[0_0_40px_rgba(212,175,55,0.8)] hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-3 cursor-pointer group"
             >
-              <i data-lucide="message-circle" class="w-4 h-4 text-obsidian group-hover:scale-110 transition-transform"></i>
-              <span>Check Availability on WhatsApp ✦</span>
+              <i data-lucide="message-circle" class="w-5 h-5 text-obsidian fill-current group-hover:scale-110 transition-transform"></i>
+              <span>Send Inquiry to Maitree on WhatsApp ✦</span>
               <i data-lucide="arrow-right" class="w-4 h-4 text-obsidian group-hover:translate-x-1 transition-transform"></i>
             </button>
           </div>
@@ -2379,11 +2429,11 @@
           <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-editorial-muted pt-2 border-t border-white/5">
             <div class="flex items-center gap-1.5 text-gold-champagne">
               <i data-lucide="shield-check" class="w-3.5 h-3.5 text-gold"></i>
-              <span>Direct WhatsApp concierge • No spam guaranteed</span>
+              <span>Verified WhatsApp concierge (+91 86700 83973)</span>
             </div>
-            <div class="flex items-center gap-1.5">
-              <i data-lucide="clock-3" class="w-3.5 h-3.5 text-gold"></i>
-              <span>Quick response within 2 hours</span>
+            <div class="flex items-center gap-1.5 text-emerald-400">
+              <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+              <span>Immediate response on WhatsApp</span>
             </div>
           </div>
 
@@ -2478,91 +2528,120 @@
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
 
-      <div class="text-xs font-mono uppercase tracking-widest text-gold mb-1">BOOK YOUR DATE</div>
-      <h3 id="modal-title" class="text-2xl font-serif text-editorial-body mb-2">Check Wedding Date Availability</h3>
-      <p class="text-xs text-editorial-muted mb-6">Receive customized pricing and package details directly on WhatsApp.</p>
+      <div class="text-xs font-mono uppercase tracking-widest text-gold mb-1">VIP CONCIERGE DESK</div>
+      <h3 id="modal-title" class="text-2xl sm:text-3xl font-serif text-editorial-body mb-2">Check Wedding Date Availability</h3>
+      <p class="text-xs text-editorial-muted mb-5 font-light">Receive customized pricing and luxury lookbook itinerary directly on WhatsApp.</p>
 
       <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
         <div>
-          <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1">Your Full Name *</label>
-          <input type="text" id="form-name" required placeholder="e.g. Radhika Sharma" class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body focus:border-gold focus:outline-none" />
+          <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1 flex items-center gap-1.5">
+            <i data-lucide="user" class="w-3.5 h-3.5 text-gold"></i>
+            <span>Bride / Client Name *</span>
+          </label>
+          <input type="text" id="form-name" required placeholder="e.g. Radhika Sharma" oninput="updateModalWhatsAppPreview()" class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body focus:border-gold focus:outline-none" />
         </div>
 
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1">WhatsApp Phone *</label>
-            <input type="tel" id="form-phone" required placeholder="e.g. +91 86700 83973" class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body focus:border-gold focus:outline-none" />
+            <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1 flex items-center gap-1.5">
+              <i data-lucide="phone" class="w-3.5 h-3.5 text-gold"></i>
+              <span>WhatsApp Phone *</span>
+            </label>
+            <input type="tel" id="form-phone" required placeholder="e.g. +91 86700 83973" oninput="updateModalWhatsAppPreview()" class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body focus:border-gold focus:outline-none" />
           </div>
           <div>
-            <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1">Wedding Date *</label>
-            <input type="date" id="form-date" required class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body focus:border-gold focus:outline-none [color-scheme:dark]" />
+            <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1 flex items-center gap-1.5">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold"></i>
+              <span>Wedding Date *</span>
+            </label>
+            <input type="date" id="form-date" required oninput="updateModalWhatsAppPreview()" class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body focus:border-gold focus:outline-none [color-scheme:dark]" />
           </div>
         </div>
 
         <div>
-          <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1">Location / City *</label>
-          <input type="text" id="form-location" required placeholder="e.g. Udaipur / Jaipur / Siliguri / Destination" class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body focus:border-gold focus:outline-none" />
+          <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1 flex items-center gap-1.5">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold"></i>
+            <span>Location / Venue & City *</span>
+          </label>
+          <input type="text" id="form-location" required placeholder="e.g. Gangarampur / Siliguri / Destination Venue" oninput="updateModalWhatsAppPreview()" class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body focus:border-gold focus:outline-none" />
         </div>
 
-        <div>
-          <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1">Select Service *</label>
-          <div class="relative">
-            <select id="form-service" required class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body focus:border-gold focus:outline-none appearance-none pr-8">
-              <optgroup label="👑 Bridal Makeup Artistry">
-                <option value="👑 Signature Wedding Day Bridal Makeup">👑 Signature Wedding Day Bridal Makeup</option>
-                <option value="✨ Complete 3-Day Bridal Package (Mehendi, Sangeet, Wedding)">✨ Complete 3-Day Bridal Package (Mehendi, Sangeet, Wedding)</option>
-                <option value="🪞 Traditional Bengali Biye Makeup (with Chandan Art)">🪞 Traditional Bengali Biye Makeup (with Chandan Art)</option>
-                <option value="💃 Sangeet & Cocktail Party Makeup">💃 Sangeet & Cocktail Party Makeup</option>
-                <option value="🌿 Mehendi & Haldi Soft Glam">🌿 Mehendi & Haldi Soft Glam</option>
-                <option value="💎 Reception & Red Carpet Glamour">💎 Reception & Red Carpet Glamour</option>
-                <option value="💍 Engagement & Sagan Ceremony Makeup">💍 Engagement & Sagan Ceremony Makeup</option>
-                <option value="✈️ Destination Wedding (Bride & Family Package)">✈️ Destination Wedding (Bride & Family Package)</option>
-              </optgroup>
-              <optgroup label="🧖 In-Studio Salon & Pre-Care Treatments">
-                <option value="🧖 Hydra-Facial & 24K Gold Skin Infusion">🧖 Hydra-Facial & 24K Gold Skin Infusion</option>
-                <option value="💆 Full-Body Polish & Glow Therapy">💆 Full-Body Polish & Glow Therapy</option>
-                <option value="💇 Couture Bridal Bun & Floral Draping">💇 Couture Bridal Bun & Floral Draping</option>
-                <option value="✨ Nanoplastia & Deep Keratin Glass Hair Treatment">✨ Nanoplastia & Deep Keratin Glass Hair Treatment</option>
-                <option value="💅 Luxury Bridal Gel & Acrylic Nail Extensions">💅 Luxury Bridal Gel & Acrylic Nail Extensions</option>
-                <option value="🌸 Heritage Alta & Henna Calligraphy">🌸 Heritage Alta & Henna Calligraphy</option>
-                <option value="💄 Express Party & Cocktail HD Makeover">💄 Express Party & Cocktail HD Makeover</option>
-              </optgroup>
-              <optgroup label="🎓 Professional Academy & Masterclasses">
-                <option value="🎓 4-Week Professional Bridal Course (Academy)">🎓 4-Week Professional Bridal Course (Academy)</option>
-                <option value="👁️ 7-Day Eye Makeup Masterclass">👁️ 7-Day Eye Makeup Masterclass</option>
-                <option value="💄 2-Day Self Makeup Workshop">💄 2-Day Self Makeup Workshop</option>
-              </optgroup>
-            </select>
-            <div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gold">
-              <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1 flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
+              <span>Select Service *</span>
+            </label>
+            <div class="relative">
+              <select id="form-service" required onchange="updateModalWhatsAppPreview()" class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body focus:border-gold focus:outline-none appearance-none pr-8 cursor-pointer">
+                <optgroup label="👑 Bridal Makeup Artistry">
+                  <option value="👑 Signature Wedding Day Bridal Makeup" selected>👑 Signature Wedding Day Bridal Makeup</option>
+                  <option value="✨ Complete 3-Day Bridal Package (Mehendi, Sangeet, Wedding)">✨ Complete 3-Day Bridal Package (Mehendi, Sangeet, Wedding)</option>
+                  <option value="🪞 Traditional Bengali Biye Makeup (with Chandan Art)">🪞 Traditional Bengali Biye Makeup (with Chandan Art)</option>
+                  <option value="💃 Sangeet & Cocktail Party Makeup">💃 Sangeet & Cocktail Party Makeup</option>
+                  <option value="🌿 Mehendi & Haldi Soft Glam">🌿 Mehendi & Haldi Soft Glam</option>
+                  <option value="💎 Reception & Red Carpet Glamour">💎 Reception & Red Carpet Glamour</option>
+                  <option value="💍 Engagement & Sagan Ceremony Makeup">💍 Engagement & Sagan Ceremony Makeup</option>
+                  <option value="✈️ Destination Wedding (Bride & Family Package)">✈️ Destination Wedding (Bride & Family Package)</option>
+                </optgroup>
+                <optgroup label="🧖 In-Studio Salon & Pre-Care Treatments">
+                  <option value="🧖 Hydra-Facial & 24K Gold Skin Infusion">🧖 Hydra-Facial & 24K Gold Skin Infusion</option>
+                  <option value="💆 Full-Body Polish & Glow Therapy">💆 Full-Body Polish & Glow Therapy</option>
+                  <option value="💇 Couture Bridal Bun & Floral Draping">💇 Couture Bridal Bun & Floral Draping</option>
+                  <option value="✨ Nanoplastia & Deep Keratin Glass Hair Treatment">✨ Nanoplastia & Deep Keratin Glass Hair Treatment</option>
+                  <option value="💅 Luxury Bridal Gel & Acrylic Nail Extensions">💅 Luxury Bridal Gel & Acrylic Nail Extensions</option>
+                  <option value="🌸 Heritage Alta & Henna Calligraphy">🌸 Heritage Alta & Henna Calligraphy</option>
+                  <option value="💄 Express Party & Cocktail HD Makeover">💄 Express Party & Cocktail HD Makeover</option>
+                </optgroup>
+                <optgroup label="🎓 Professional Academy & Masterclasses">
+                  <option value="🎓 4-Week Professional Bridal Course (Academy)">🎓 4-Week Professional Bridal Course (Academy)</option>
+                  <option value="👁️ 7-Day Eye Makeup Masterclass">👁️ 7-Day Eye Makeup Masterclass</option>
+                  <option value="💄 2-Day Self Makeup Workshop">💄 2-Day Self Makeup Workshop</option>
+                </optgroup>
+              </select>
+              <div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gold">
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1 flex items-center gap-1.5">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-gold"></i>
+              <span>Event Timing Slot</span>
+            </label>
+            <div class="relative">
+              <select id="form-slot" onchange="updateModalWhatsAppPreview()" class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body focus:border-gold focus:outline-none appearance-none pr-8 cursor-pointer">
+                <option value="Sunset / Evening Golden Hour (4 PM - 9 PM)" selected>Sunset / Evening Golden Hour (4 PM - 9 PM)</option>
+                <option value="Morning / Dawn Muhurtham (6 AM - 12 PM)">Morning / Dawn Muhurtham (6 AM - 12 PM)</option>
+                <option value="Midnight Royal Pheras (10 PM - 3 AM)">Midnight Royal Pheras (10 PM - 3 AM)</option>
+                <option value="Full Day Multiple Transitions">Full Day Multiple Transitions</option>
+                <option value="Flexible / Pending Pandit Consultation">Flexible / Pending Pandit Consultation</option>
+              </select>
+              <div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gold">
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+              </div>
             </div>
           </div>
         </div>
 
         <div>
-          <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1">Ritual Timing Slot</label>
-          <div class="relative">
-            <select id="form-slot" class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2.5 text-xs text-editorial-body focus:border-gold focus:outline-none appearance-none pr-8">
-              <option value="Sunset / Evening Golden Hour (4 PM - 9 PM)">Sunset / Evening Golden Hour (4 PM - 9 PM)</option>
-              <option value="Morning / Dawn Muhurtham (6 AM - 12 PM)">Morning / Dawn Muhurtham (6 AM - 12 PM)</option>
-              <option value="Midnight Royal Pheras (10 PM - 3 AM)">Midnight Royal Pheras (10 PM - 3 AM)</option>
-              <option value="Full Day Multiple Transitions">Full Day Multiple Transitions</option>
-              <option value="Flexible / Pending Pandit Consultation">Flexible / Pending Pandit Consultation</option>
-            </select>
-            <div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gold">
-              <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
-            </div>
-          </div>
+          <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1 flex items-center gap-1.5">
+            <i data-lucide="file-text" class="w-3.5 h-3.5 text-gold"></i>
+            <span>Outfit Details & Special Notes (Optional)</span>
+          </label>
+          <input type="text" id="form-notes" placeholder="e.g. Red Banarasi saree with gold jewelry..." oninput="updateModalWhatsAppPreview()" class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2 text-xs text-editorial-body focus:border-gold focus:outline-none" />
         </div>
 
-        <div>
-          <label class="block text-[11px] font-mono text-gold-champagne uppercase mb-1">Outfit Details & Notes (Optional)</label>
-          <input type="text" id="form-notes" placeholder="e.g. Red lehenga with Polki jewelry..." class="w-full bg-obsidian-surface border border-gold/20 rounded-xl px-4 py-2 text-xs text-editorial-body focus:border-gold focus:outline-none" />
+        <!-- WhatsApp Preview Strip in Modal -->
+        <div class="rounded-xl p-3 bg-black/60 border border-gold/20 text-[11px] font-mono text-gold-champagne/90 flex items-center justify-between">
+          <span class="flex items-center gap-1.5"><i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i> Direct to MUA Maitree Das</span>
+          <span class="text-[10px] text-emerald-400 font-bold">● +91 86700 83973</span>
         </div>
 
-        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold via-gold-champagne to-gold text-obsidian font-mono text-xs uppercase font-bold tracking-widest shadow-gold-glow hover:scale-[1.02] transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer">
-          <i data-lucide="message-circle" class="w-4 h-4 text-obsidian"></i>
-          <span>Check Availability on WhatsApp ✦</span>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold via-gold-champagne to-gold text-obsidian font-mono text-xs uppercase font-bold tracking-widest shadow-gold-glow hover:shadow-[0_0_35px_rgba(212,175,55,0.8)] hover:scale-[1.02] transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer">
+          <i data-lucide="message-circle" class="w-4 h-4 text-obsidian fill-current"></i>
+          <span>Send Inquiry on WhatsApp ✦</span>
         </button>
       </form>
     </div>
@@ -3304,7 +3383,67 @@
       bookingCard.classList.add('scale-95');
     }
 
-    // 8. In-Page & Modal VIP Inquiry WhatsApp Submissions
+    // -------------------------------------------------------------------------
+    // 8. Luxury WhatsApp Query & Booking Docket System
+    // -------------------------------------------------------------------------
+    function selectQuickService(serviceName, btnEl) {
+      const select = document.getElementById('inquiry-makeup-type');
+      if (select) {
+        select.value = serviceName;
+      }
+      document.querySelectorAll('#service-quick-chips .service-chip').forEach(el => {
+        el.classList.remove('border-gold', 'bg-gold', 'text-obsidian', 'font-semibold');
+        el.classList.add('border-gold/30', 'bg-obsidian-surface', 'text-editorial-body');
+      });
+      if (btnEl) {
+        btnEl.classList.add('border-gold', 'bg-gold', 'text-obsidian', 'font-semibold');
+        btnEl.classList.remove('border-gold/30', 'bg-obsidian-surface', 'text-editorial-body');
+      }
+      updateWhatsAppLivePreview();
+    }
+
+    function updateWhatsAppLivePreview() {
+      const previewEl = document.getElementById('live-whatsapp-preview');
+      if (!previewEl) return;
+
+      const name = (document.getElementById('inquiry-name')?.value || '').trim() || '[Your Name]';
+      const phone = (document.getElementById('inquiry-phone')?.value || '').trim() || '[Your WhatsApp Number]';
+      const date = document.getElementById('inquiry-date')?.value || '[Select Date]';
+      const loc = (document.getElementById('inquiry-location')?.value || '').trim() || '[Your Venue / City]';
+      const service = document.getElementById('inquiry-makeup-type')?.value || '👑 Signature Wedding Day Bridal Makeup';
+      const slot = document.getElementById('inquiry-slot')?.value || 'Sunset / Evening Golden Hour (4 PM - 9 PM)';
+      const notes = (document.getElementById('inquiry-notes')?.value || '').trim();
+
+      const previewText = [
+        `👑 *MAITREE'S MAKEOVER — BRIDAL BOOKING INQUIRY* 👑`,
+        `──────────────────────────────`,
+        `👰 *Bride / Client:* ${name}`,
+        `📱 *Contact No:* ${phone}`,
+        `📅 *Event Date:* ${date}`,
+        `⏰ *Timing Slot:* ${slot}`,
+        `📍 *Venue & City:* ${loc}`,
+        `💄 *Makeup Service:* ${service}`,
+        notes ? `📝 *Outfit & Notes:* ${notes}` : ``,
+        `──────────────────────────────`,
+        `✨ *Sent via MaitreesMakeover.com*`,
+        `Kindly share availability and pricing packages. Thank you!`
+      ].filter(l => l !== '').join('\n');
+
+      previewEl.innerText = previewText;
+    }
+
+    function updateModalWhatsAppPreview() {}
+
+    // Initialize minimum calendar date to today
+    window.addEventListener('DOMContentLoaded', () => {
+      const today = new Date().toISOString().split('T')[0];
+      const inDate = document.getElementById('inquiry-date');
+      const formDate = document.getElementById('form-date');
+      if (inDate) inDate.min = today;
+      if (formDate) formDate.min = today;
+      updateWhatsAppLivePreview();
+    });
+
     function handleInpageInquirySubmit(event) {
       event.preventDefault();
       const name = document.getElementById('inquiry-name').value.trim();
@@ -3316,18 +3455,19 @@
       const notes = document.getElementById('inquiry-notes').value.trim();
 
       const lines = [
-        `✦ *MAITREE ARTISTRY & ACADEMY — VIP INQUIRY* ✦`,
-        ``,
-        `👤 *Bride / Client:* ${name}`,
-        `📱 *Contact No:* ${phone}`,
+        `👑 *MAITREE'S MAKEOVER — BRIDAL BOOKING INQUIRY* 👑`,
+        `──────────────────────────────`,
+        `👰 *Bride / Client:* ${name}`,
+        `📱 *WhatsApp Contact:* ${phone}`,
         `📅 *Wedding / Event Date:* ${date}`,
-        `📍 *Location / Venue:* ${loc}`,
-        `💄 *Makeup Artistry:* ${makeupType}`,
-        `⏰ *Timing Slot:* ${slot}`,
-        notes ? `📝 *Notes & Outfit Details:* ${notes}` : ``,
-        ``,
-        `Kindly share availability, lookbook itinerary, and pricing package. Thank you!`
-      ].filter(line => line !== null).join('\n');
+        `⏰ *Event Timing Slot:* ${slot}`,
+        `📍 *Venue & City:* ${loc}`,
+        `💄 *Requested Service:* ${makeupType}`,
+        notes ? `📝 *Outfit Details & Notes:* ${notes}` : ``,
+        `──────────────────────────────`,
+        `✨ *Sent via MaitreesMakeover.com*`,
+        `Kindly confirm availability, lookbook itinerary, and pricing package. Thank you!`
+      ].filter(line => line !== '').join('\n');
 
       const whatsappUrl = `https://wa.me/918670083973?text=${encodeURIComponent(lines)}`;
       window.open(whatsappUrl, '_blank');
@@ -3344,18 +3484,19 @@
       const notes = document.getElementById('form-notes') ? document.getElementById('form-notes').value.trim() : '';
 
       const lines = [
-        `✦ *MAITREE ARTISTRY — ATELIER CONCIERGE INQUIRY* ✦`,
-        ``,
-        `👤 *Bride / Client:* ${name}`,
-        `📱 *Phone:* ${phone}`,
+        `👑 *MAITREE'S MAKEOVER — VIP BOOKING INQUIRY* 👑`,
+        `──────────────────────────────`,
+        `👰 *Bride / Client:* ${name}`,
+        `📱 *WhatsApp Phone:* ${phone}`,
         `📅 *Event Date:* ${date}`,
-        `📍 *Venue / City:* ${loc}`,
+        `⏰ *Event Timing Slot:* ${slot}`,
+        `📍 *Venue & City:* ${loc}`,
         `💄 *Selected Makeup Style:* ${service}`,
-        `⏰ *Timing:* ${slot}`,
-        notes ? `📝 *Notes:* ${notes}` : ``,
-        ``,
+        notes ? `📝 *Outfit & Special Notes:* ${notes}` : ``,
+        `──────────────────────────────`,
+        `✨ *Sent via MaitreesMakeover.com*`,
         `Please confirm date availability and next consultation steps.`
-      ].filter(line => line !== null).join('\n');
+      ].filter(line => line !== '').join('\n');
 
       const whatsappUrl = `https://wa.me/918670083973?text=${encodeURIComponent(lines)}`;
       window.open(whatsappUrl, '_blank');
